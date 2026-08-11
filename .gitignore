@@ -1,0 +1,4 @@
+# Temp/build artifacts (OpenSCAD renders, reference files)
+.tmp/
+*.stl
+*.png
