@@ -1,5 +1,7 @@
 # Meshtastic Case 產品網站（web/）
 
+> 已上線：https://meshtastic-case.pages.dev/（Cloudflare Pages，免費）
+
 呢個資料夾係 **Heltec V4 Meshtastic 戶外機殼** 嘅產品銷售頁，單檔靜態 HTML，內建中英文切換。
 
 ## 本地預覽
@@ -31,10 +33,21 @@ start index.html
 
 | 位置 | 而家 | 要改成 |
 | --- | --- | --- |
-| `og:image`、JSON-LD `offers.url` | `https://YOUR-STORE-URL/...` | 正式網址（如 `https://<project>.pages.dev/`） |
+| `og:image`、JSON-LD `offers.url` | ~~`YOUR-STORE-URL`~~ | 已改為 `https://meshtastic-case.pages.dev/` ✅ |
 | JSON-LD `offers.price` | `29.90` USD | 實際售價 |
 | 訂購按鈕（Etsy） | `#order` | Etsy / eBay listing 網址 |
 | 聯絡電郵 | `hello@example.com` | 真實 email |
+
+## 設計風格
+
+版面沿用 GNS-GEO（geo-gns）深藍商業風設計系統：
+
+- 字體：**Geist**（Google Fonts）＋中文 fallback（Noto Sans TC / PingFang TC）
+- 主色：深藍 #1e40af（accent）、#1e3a8a（dark）、#3b82f6（light）
+- Hero：深藍漸變背景（#0f2557 → #14306b → #1e3a8a）＋網格紋理＋光暈
+- Footer：深藍 #0f2557 深色底
+- 按鈕：藍色漸變主按鈕、白底 ghost 按鈕（hero 內為半透明版本）
+- 內容全部保留，中英切換、SEO schema、圖床不變
 
 ## 語言切換
 
