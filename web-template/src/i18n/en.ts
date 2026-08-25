@@ -1,15 +1,30 @@
+// ─────────────────────────────────────────────────────────
+// All website content lives here (en = English)
+//
+// This copy is a DEMO that follows Xiaomi's product-page
+// content structure:
+//   1. Hero: one slogan stating the strongest selling point
+//   2. Each highlight: short headline (with real numbers) +
+//      scene-based description (what it feels like to use it)
+//   3. Features: one line each, with concrete numbers
+//   4. Specs: numbers go at the end, not the beginning
+//
+// Keep the same structure and just swap in your product
+// (X100 is a demo product name).
+// ─────────────────────────────────────────────────────────
+
 const en = {
   site: {
-    title: "YourBrand",
-    homeTitle: "YourBrand — Product headline",
-    description: "One-line description of your product or service for search engines.",
-    ogSiteName: "YourBrand",
+    title: "X100",
+    homeTitle: "X100 — Light. Long-lasting. Flagship.",
+    description: "X100 packs flagship specs into a slim body: long battery life, all-weather durability, professional performance.",
+    ogSiteName: "X100",
     ogImage: "/assets/og.svg",
-    ogImageAlt: "YourBrand",
+    ogImageAlt: "X100",
     ogImageWidth: 1200,
     ogImageHeight: 630,
     twitterSite: "",
-    keywords: "your, keywords, here",
+    keywords: "X100, long battery, waterproof, flagship, slim",
   },
   nav: {
     features: "Features",
@@ -20,14 +35,14 @@ const en = {
     langLabel: "中文",
   },
   hero: {
-    eyebrow: "Eyebrow · Category",
-    headline: "Product headline goes here",
-    subtext: "One or two sentences that explain the product benefit at a glance.",
+    eyebrow: "X100 Series · New",
+    headline: "Light and long-lasting. Flagship in every way.",
+    subtext: "Flagship specs in a slim body — long battery life, all-weather durability, and numbers that hold up.",
     price: "HK$ 1,299",
     priceNote: "Suggested retail price",
     ctaPrimary: "Buy now",
     ctaSecondary: "Learn more",
-    imageAlt: "Product hero image",
+    imageAlt: "X100 hero image",
     imageHint: "Put your product photo here (public/assets/)",
     trust: [
       { label: "Genuine quality" },
@@ -38,37 +53,49 @@ const en = {
   showcase: {
     eyebrow: "Highlights",
     headline: "Every detail, thoughtfully designed",
-    subtext: "Three large visuals that showcase the features that matter most.",
+    subtext: "Each highlight follows the same pattern: short headline, concrete numbers, and a use scenario.",
     items: [
-      { title: "Highlight one", text: "Explain the first highlight with a large visual.", imageAlt: "Highlight one image" },
-      { title: "Highlight two", text: "Explain the second highlight with a large visual.", imageAlt: "Highlight two image" },
-      { title: "Highlight three", text: "Explain the third highlight with a large visual.", imageAlt: "Highlight three image" },
+      {
+        title: "Lightness, as an attitude",
+        text: "Just 8.9mm thin and 179g light. Hold it all day without even noticing.",
+        imageAlt: "Slim design highlight",
+      },
+      {
+        title: "Battery life, counted in weeks",
+        text: "A 5,100mAh battery with a low-power chip lasts 14 days on a single charge.",
+        imageAlt: "Long battery highlight",
+      },
+      {
+        title: "Protection, all day long",
+        text: "IP68 water and dust resistant — rain, swimming or sand, no worries.",
+        imageAlt: "All-weather protection highlight",
+      },
     ],
   },
   features: {
     eyebrow: "Features",
     headline: "Everything you need",
-    subtext: "Short introduction to the feature grid below.",
+    subtext: "One line per feature, with numbers instead of vague claims.",
     cards: [
-      { icon: "🚀", title: "Feature A", text: "Explain what this feature does." },
-      { icon: "🎯", title: "Feature B", text: "Explain what this feature does." },
-      { icon: "🛡️", title: "Feature C", text: "Explain what this feature does." },
-      { icon: "⚡", title: "Feature D", text: "Explain what this feature does." },
-      { icon: "🔧", title: "Feature E", text: "Explain what this feature does." },
-      { icon: "🌍", title: "Feature F", text: "Explain what this feature does." },
+      { icon: "⚡", title: "Flagship chip", text: "Open apps, stream and game with zero waiting — 35% faster than the last gen." },
+      { icon: "🔋", title: "Long battery", text: "Two weeks on a single charge, with 67W fast charging." },
+      { icon: "📷", title: "Pro camera", text: "A 1/1.3\" large sensor for richer low-light detail." },
+      { icon: "🛡️", title: "All-weather", text: "IP68 water and dust resistance, rain or shine." },
+      { icon: "🖥️", title: "Bright display", text: "3,200 nits peak brightness, readable in direct sunlight." },
+      { icon: "🎧", title: "Immersive audio", text: "Dual speakers with spatial audio for a wider, truer soundstage." },
     ],
   },
   specs: {
     eyebrow: "Specs",
     headline: "Key specifications",
-    subtext: "The numbers that matter, at a glance. Edit them right here.",
+    subtext: "Story first, numbers last — that is the Xiaomi way.",
     rows: [
-      { label: "Dimensions", value: "—" },
-      { label: "Weight", value: "—" },
-      { label: "Material", value: "—" },
-      { label: "Colour", value: "—" },
-      { label: "Battery", value: "—" },
-      { label: "Warranty", value: "—" },
+      { label: "Body", value: "8.9mm thin · 179g" },
+      { label: "Material", value: "Aluminium frame" },
+      { label: "Colour", value: "Titanium Grey / Midnight Black / Glacier White" },
+      { label: "Battery", value: "5,100mAh · 67W fast charge" },
+      { label: "Water resistance", value: "IP68" },
+      { label: "Warranty", value: "1-year manufacturer warranty" },
     ],
   },
   buy: {
@@ -86,9 +113,9 @@ const en = {
     eyebrow: "FAQ",
     headline: "Frequently asked questions",
     items: [
-      { q: "Question one?", a: "Answer one. Keep it concise and helpful." },
-      { q: "Question two?", a: "Answer two. Keep it concise and helpful." },
-      { q: "Question three?", a: "Answer three. Keep it concise and helpful." },
+      { q: "When will it ship?", a: "In stock and ships same day; delivery in 1–3 working days." },
+      { q: "Can I return it?", a: "Yes — 7-day no-questions-asked returns if the packaging is intact." },
+      { q: "Is there a warranty?", a: "1-year manufacturer warranty; consumables such as the battery excluded." },
     ],
   },
   contact: {
@@ -100,8 +127,8 @@ const en = {
     email: "hello@example.com",
   },
   footer: {
-    copyright: "© {year} YourBrand. All rights reserved.",
-    tagline: "One-line brand tagline.",
+    copyright: "© {year} X100. All rights reserved.",
+    tagline: "Light. Long-lasting. Flagship.",
   },
   notFound: {
     title: "Page not found",

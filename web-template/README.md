@@ -1,20 +1,38 @@
-# Astro Starter — 可複製嘅產品網站框架（小米式產品介紹流程）
+# Astro Starter — 可複製嘅產品網站框架（小米式產品介紹）
 
-一個乾淨、可直接複製嘅 **Astro 5 + Tailwind CSS v4** 雙語產品網站框架。底層同 GNS-GEO（geo-gns）一樣：深藍商業風、Geist 字體、navy hero、雙語路由 `/zh/` `/en/`、SEO 齊全；頁面流程參考 **小米商城產品頁**：大圖首屏 + 價格 + 賣點圖文 + 參數表 + 購買區。
+一個乾淨、可直接複製嘅 **Astro 5 + Tailwind CSS v4** 雙語產品網站框架。底層同 GNS-GEO（geo-gns）一樣：深藍商業風、Geist 字體、navy hero、雙語路由 `/zh/` `/en/`、SEO 齊全；**內容結構參考小米商城產品頁**：首屏 slogan → 賣點圖文 → 功能 → 參數 → 購買。
 
-> 實作參考：`../web/` 就係用呢個框架做嘅 Meshtastic Case 產品網站（未加小米式 section 前嘅版本）。
+> 實作參考：`../web/` 就係用呢個框架做嘅 Meshtastic Case 產品網站。
+> 注意：`src/i18n/*.ts` 入面嘅 X100 內容係**示範文案**（照住小米寫法寫），直接換成你嘅產品資料就得。
 
 ## 頁面流程（由上面落）
 
 ```
-Hero      →  產品大標題 + 價格 + 立即購買 + 產品主圖
-Showcase  →  3 張大圖賣點（圖文交替）
-Features  →  功能 6 卡
+Hero      →  一句 slogan + 價格 + 立即購買 + 產品主圖
+Showcase  →  3 個大圖賣點（圖文交替）
+Features  →  功能一句話列舉
 Specs     →  關鍵參數表
 Buy       →  價格 + 版本選擇 + 立即購買／加入購物車
 FAQ       →  常見問題
 Contact   →  電郵聯絡 CTA
 ```
+
+## 小米式產品文案結構（重點）
+
+小米產品頁唔係靠「靚色」，而係靠**內容結構**。照住呢 4 層寫就得：
+
+1. **首屏 = 一句 slogan**：直接講最強賣點，唔好堆形容詞。
+   - 例：`輕薄長續航，旗艦級體驗`
+2. **每個賣點 = 短標題（含具體數字）＋ 場景化描述**：數字要具體，描述要講「你用緊嗰陣點樣」。
+   - 例：標題 `續航，以星期計`；描述 `內置 5,100mAh 大電池，正常使用 14 日先充一次電。`
+3. **功能 = 一句話一個**，配具體數字，唔好淨係講「好勁」。
+   - 例：`3,200 nits 峰值亮度，烈日下都睇得清`
+4. **參數表放最後**：先講故事，後列數字。
+
+寫法規則：
+- 用「你」去講使用場景，唔好用「我們」
+- 所有「強、快、靚」都要配一個數字先有效
+- 每個賣點只講一件事，唔好一齊塞晒
 
 ## 點樣複製去新專案
 
@@ -23,13 +41,13 @@ Contact   →  電郵聯絡 CTA
    Copy-Item -Recurse web-template C:\你的專案\web
    ```
 2. **改網址**：`astro.config.mjs` 頂部 `SITE_URL`（例如 `https://your-project.pages.dev`）；`public/robots.txt` 個 sitemap 網址都記得改。
-3. **改內容（最重要）**：全部文字喺 `src/i18n/zh.ts` 同 `src/i18n/en.ts`：
+3. **改內容（最重要）**：全部文字喺 `src/i18n/zh.ts` 同 `src/i18n/en.ts`（X100 只係示範，全部換成你嘅產品）：
    - `site` → 品牌名／SEO 描述
-   - `hero` → 大標題、價格、兩粒 CTA、信任標籤
-   - `showcase` → 3 個大圖賣點
-   - `features` → 功能 6 卡
+   - `hero` → slogan、價格、兩粒 CTA、信任標籤
+   - `showcase` → 3 個賣點（標題＋數字＋場景）
+   - `features` → 功能一句話
    - `specs` → 參數表數字
-   - `buy` → 價格、版本選擇、購買按鈕
+   - `buy` → 價格、版本選擇
    - `faq` / `contact` → 常見問題、聯絡資料
 4. **改連結**：`src/lib/site.ts` 嘅 `APP_URL` / `STORE_URL`（立即購買／加入購物車會去 `STORE_URL`）；`src/i18n/*.ts` 入面 `contact.email`。
 5. **換圖**：
