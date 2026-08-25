@@ -1,0 +1,22 @@
+---
+import type { Lang } from "../../lib/i18n";
+import { useTranslations } from "../../lib/i18n";
+import Section from "../ui/Section.astro";
+import Button from "../ui/Button.astro";
+import { APP_URL } from "../../lib/site";
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+---
+
+<Section id="contact">
+  <div class="rounded-3xl bg-gradient-to-b from-navy-900 via-navy-800 to-accent-dark px-8 py-16 text-center shadow-xl">
+    <p class="text-sm font-medium uppercase tracking-widest text-sky-300">{t.contact.eyebrow}</p>
+    <h2 class="mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">{t.contact.headline}</h2>
+    <p class="mx-auto mt-4 max-w-xl text-lg text-slate-200">{t.contact.subtext}</p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <Button href={`mailto:${t.contact.email}`} variant="light" size="lg">{t.contact.ctaPrimary}</Button>
+      <a href={APP_URL} class="text-sm font-medium text-sky-200 transition-colors hover:text-white">{t.contact.ctaGhost}</a>
+    </div>
+  </div>
+</Section>

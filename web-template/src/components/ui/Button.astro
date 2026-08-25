@@ -1,0 +1,26 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "secondary" | "ghost" | "light";
+  size?: "md" | "lg";
+  class?: string;
+}
+
+const { href, variant = "primary", size = "md", class: className = "" } = Astro.props;
+
+const base = "inline-flex items-center justify-center rounded-lg font-medium transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+const variants = {
+  primary: "bg-gradient-to-b from-accent to-accent-dark text-white hover:from-accent-dark hover:to-navy-900 shadow-sm shadow-accent/30 hover:shadow-md hover:shadow-accent/30",
+  secondary: "border border-slate-300 text-slate-900 hover:bg-slate-100",
+  ghost: "text-slate-600 hover:text-accent",
+  light: "bg-white text-navy-900 hover:bg-slate-100 shadow-sm shadow-black/10",
+};
+const sizes = {
+  md: "px-5 py-2.5 text-sm",
+  lg: "px-8 py-3 text-base",
+};
+---
+
+<a href={href} class={`${base} ${variants[variant]} ${sizes[size]} ${className}`}>
+  <slot />
+</a>

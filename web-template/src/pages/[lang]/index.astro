@@ -1,0 +1,68 @@
+---
+import type { Lang } from "../../lib/i18n";
+import { useTranslations, getStaticPaths, htmlLang, getAlternateLang } from "../../lib/i18n";
+import BaseHead from "../../components/layout/BaseHead.astro";
+import Header from "../../components/layout/Header.astro";
+import Footer from "../../components/layout/Footer.astro";
+import Hero from "../../components/sections/Hero.astro";
+import Highlights from "../../components/sections/Highlights.astro";
+import Features from "../../components/sections/Features.astro";
+import Faq from "../../components/sections/Faq.astro";
+import Contact from "../../components/sections/Contact.astro";
+
+export { getStaticPaths };
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const canonicalURL = new URL(`/${lang}/`, Astro.site).href;
+const alternateURL = new URL(`/${getAlternateLang(lang)}/`, Astro.site).href;
+
+const organizationSchema: Record<string, unknown> = {
+  "@type": "Organization",
+  name: t.site.title,
+  url: new URL("/", Astro.site).href,
+  description: t.site.description,
+};
+
+const websiteSchema: Record<string, unknown> = {
+  "@type": "WebSite",
+  name: t.site.title,
+  url: new URL("/", Astro.site).href,
+};
+
+const faqSchema: Record<string, unknown> = {
+  "@type": "FAQPage",
+  mainEntity: t.faq.items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const jsonLd: Record<string, unknown>[] = [organizationSchema, websiteSchema, faqSchema];
+---
+
+<!doctype html>
+<html lang={htmlLang(lang)}>
+  <head>
+    <BaseHead
+      title={t.site.homeTitle}
+      description={t.site.description}
+      lang={lang}
+      canonicalURL={canonicalURL}
+      alternateURL={alternateURL}
+      jsonLd={jsonLd}
+    />
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900">
+    <Header />
+    <main>
+      <Hero />
+      <Highlights />
+      <Features />
+      <Faq />
+      <Contact />
+    </main>
+    <Footer />
+  </body>
+</html>
