@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heltec V4 Meshtastic Outdoor Case | 18650 Battery Bay, SMA Antenna, OLED Window — 3D Printed</title>
+<meta name="description" content="Precision 3D-printed case for the Heltec WiFi LoRa 32 V4, dimensioned from the official STEP model: 2.4 mm walls, 1.5 mm cooling vents, 18650 battery bay, SMA antenna port, Type-C & OLED access. Parametric OpenSCAD source included.">
+<meta name="keywords" content="Meshtastic, Heltec V4, WiFi LoRa 32 V4, LoRa case, 3D printed enclosure, 18650 battery, SMA antenna, OLED, ESP32, mesh radio">
+<meta name="author" content="MeshtasticCase">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Heltec V4 Meshtastic Outdoor Case — 18650 Battery Bay, SMA Antenna, OLED Window">
+<meta property="og:description" content="Precision-fit 3D-printed enclosure for the Heltec WiFi LoRa 32 V4 with 18650 battery bay, SMA antenna port, OLED window and passive cooling. DIY kit with OpenSCAD source.">
+<meta property="og:image" content="https://YOUR-STORE-URL/assets/hero.png">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:site_name" content="MeshtasticCase">
+<meta name="twitter:card" content="summary_large_image">
+<!-- TODO: replace YOUR-STORE-URL, offer price, SKU, and availability before launch -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Heltec V4 Meshtastic Outdoor Case — 3D Printed Enclosure with 18650 Battery Bay and SMA Antenna Port",
+  "alternateName": "Heltec V4 Meshtastic 戶外機殼（18650 電池倉、SMA 天線、OLED 視窗）",
+  "description": "Precision 3D-printed case for the Heltec WiFi LoRa 32 V4, dimensioned from the official STEP model. 2.4 mm walls, 1.5 mm passive cooling vents, 18650 battery bay (70x26 mm), SMA female antenna port (6.5 mm opening), Type-C opening (11x6 mm), OLED window (25x14 mm) and Reset/User button openings. 0.3 mm assembly tolerance. PETG/ASA/ABS. Includes parametric OpenSCAD source.",
+  "sku": "MESH-CASE-V4-KIT-A",
+  "mpn": "MESH-CASE-V4-KIT-A",
+  "brand": { "@type": "Brand", "name": "MeshtasticCase" },
+  "category": "3D Printed Enclosures",
+  "image": [
+    "assets/hero.png",
+    "assets/base.png",
+    "assets/lid.png"
+  ],
+  "offers": {
+    "@type": "Offer",
+    "url": "https://YOUR-STORE-URL/index.html",
+    "priceCurrency": "USD",
+    "price": "29.90",
+    "priceValidUntil": "2026-12-31",
+    "itemCondition": "https://schema.org/NewCondition",
+    "availability": "https://schema.org/InStock",
+    "seller": { "@type": "Organization", "name": "MeshtasticCase" }
+  },
+  "additionalProperty": [
+    { "@type": "PropertyValue", "name": "Material", "value": "PETG / ASA / ABS" },
+    { "@type": "PropertyValue", "name": "WallThickness", "value": "2.4 mm" },
+    { "@type": "PropertyValue", "name": "AssemblyTolerance", "value": "0.3 mm" },
+    { "@type": "PropertyValue", "name": "PrintedWeight", "value": "about 50 g" },
+    { "@type": "PropertyValue", "name": "Battery", "value": "1 x 18650 (3.3-4.2 V)" },
+    { "@type": "PropertyValue", "name": "AntennaSocket", "value": "SMA female, 6.5 mm opening" },
+    { "@type": "PropertyValue", "name": "Waterproof", "value": "No (splash-resistant)" }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "Is this Meshtastic case waterproof?", "acceptedAnswer": { "@type": "Answer", "text": "No. It is a dust- and splash-resistant design with ventilation slots. For prolonged heavy-rain exposure we recommend adding a silicone gasket and a breathable waterproof membrane." } },
+    { "@type": "Question", "name": "Which boards fit this case and which firmware should I use?", "acceptedAnswer": { "@type": "Answer", "text": "It is designed for the Heltec WiFi LoRa 32 V4 series (V4.0 to V4.3, same board outline). The board is not included. For Meshtastic, use firmware 2.7.20 or newer and flash the standard V4 target in WebFlasher without enabling MUI." } },
+    { "@type": "Question", "name": "Do I need to assemble it myself?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, about 5-10 minutes: press in the heat-set inserts, mount the board, connect the SMA pigtail, install the battery, and screw on the lid. An assembly card is included." } },
+    { "@type": "Question", "name": "Are the battery and antenna included?", "acceptedAnswer": { "@type": "Answer", "text": "No. The standard listing does not include the battery cell or antenna. An SMA-to-U.FL pigtail and 18650 battery holder are available as add-ons. Choose a 3.3-4.2 V protected 18650 and an SMA male antenna for your region (433/868/915 MHz)." } },
+    { "@type": "Question", "name": "Can I charge the Heltec V4 through the case?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The 11 x 6 mm Type-C opening lets you plug a USB-C cable in to charge the board directly." } },
+    { "@type": "Question", "name": "The Heltec V4 mounting holes are only 2.8 mm. Will M3 screws fit?", "acceptedAnswer": { "@type": "Answer", "text": "Enlarge the board holes to 3.2 mm for M3 screws, or use M2.5 screws instead (available as an add-on). The case is designed for M3 x 6 screws; M3 x 8 bottoms out inside the insert." } },
+    { "@type": "Question", "name": "What print tolerance and quality can I expect?", "acceptedAnswer": { "@type": "Answer", "text": "Designed with a 0.3 mm assembly tolerance and printed at 0.2 mm layer height. Every unit is checked against a fit-test template before shipping." } }
+  ]
+}
+</script>
+<style>
+  :root{
+    --ink:#0f172a; --muted:#475569; --soft:#f8fafc; --line:#e2e8f0;
+    --accent:#c2410c; --accent-soft:#fff1e6; --navy:#1e3a5f; --amber:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);line-height:1.6;background:#fff}
+  img{max-width:100%;height:auto;display:block}
+  a{color:var(--navy)}
+  .skip{position:absolute;left:-999px;top:0;background:#fff;padding:.5rem 1rem;z-index:100}
+  .skip:focus{left:0}
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:1rem;padding:.6rem 1.25rem;max-width:1080px;margin:0 auto}
+  .brand{font-weight:800;color:var(--accent);text-decoration:none;font-size:1.05rem}
+  nav.links{margin-left:auto;display:flex;gap:1rem;flex-wrap:wrap}
+  nav.links a{text-decoration:none;color:var(--muted);font-size:.92rem}
+  nav.links a:hover{color:var(--accent)}
+  #langBtn{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;padding:.3rem .8rem;font-size:.85rem;cursor:pointer}
+  #langBtn:hover{border-color:var(--accent);color:var(--accent)}
+  .hero{background:linear-gradient(180deg,#fffdf9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:2rem;align-items:center;padding:3rem 1.25rem 2.5rem;max-width:1080px;margin:0 auto}
+  .eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:.6rem}
+  h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.15;margin:.2rem 0 .8rem}
+  .lead{font-size:1.06rem;color:var(--muted);max-width:56ch}
+  .cta{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.4rem}
+  .btn{display:inline-block;text-decoration:none;font-weight:700;border-radius:10px;padding:.72rem 1.3rem;border:1px solid transparent}
+  .btn.primary{background:var(--accent);color:#fff}
+  .btn.primary:hover{background:#a83a0a}
+  .btn.ghost{border-color:var(--line);color:var(--navy);background:#fff}
+  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+  .stats{display:flex;gap:1.4rem;flex-wrap:wrap;margin-top:1.6rem;padding-top:1.2rem;border-top:1px dashed var(--line)}
+  .stat b{display:block;font-size:1.15rem;color:var(--navy)}
+  .stat span{font-size:.8rem;color:var(--muted)}
+  .hero-figure{margin:0}
+  .hero-figure img{box-shadow:0 12px 34px rgba(15,23,42,.14);border-radius:16px;background:#fff}
+  .hero-figure figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:.6rem}
+  section{padding:3rem 1.25rem;max-width:1080px;margin:0 auto}
+  h2{font-size:clamp(1.35rem,3vw,1.8rem);margin:0 0 .4rem;color:var(--navy)}
+  .section-sub{color:var(--muted);margin:0 0 1.6rem;max-width:70ch}
+  .usp{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+  .card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:1.25rem}
+  .card h3{margin:.2rem 0 .5rem;font-size:1.05rem;color:var(--ink)}
+  .card p{margin:0;font-size:.92rem;color:var(--muted)}
+  .card .ico{font-size:1.4rem}
+  .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem}
+  .feat-card{border:1px solid var(--line);border-radius:14px;padding:1.1rem;background:#fff}
+  .feat-card h3{font-size:1rem;margin:.35rem 0 .4rem}
+  .feat-card p{font-size:.88rem;color:var(--muted);margin:0}
+  .feat-ico{width:2.2rem;height:2.2rem;border-radius:10px;background:var(--accent-soft);display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.4rem}
+  .gallery figure{margin:0}
+  .gallery img{border:1px solid var(--line);border-radius:12px;background:#fff}
+  .gallery figcaption{font-size:.8rem;color:var(--muted);text-align:center;margin-top:.4rem}
+  @media(max-width:760px){.gallery{grid-template-columns:1fr 1fr}}
+  .spec-wrap{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start}
+  @media(max-width:900px){.spec-wrap{grid-template-columns:1fr}}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--soft);color:var(--navy);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+  td b{color:var(--ink)}
+  svg.dim-svg{width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+  @media(max-width:760px){.two-col{grid-template-columns:1fr}}
+  .panel{border:1px solid var(--line);border-radius:14px;padding:1.2rem;background:var(--soft)}
+  .panel h3{margin-top:0;font-size:1.02rem}
+  ul.tick{list-style:none;padding:0;margin:0}
+  ul.tick li{padding-left:1.5rem;position:relative;margin-bottom:.45rem;font-size:.92rem}
+  ul.tick li::before{content:"\2713";position:absolute;left:0;color:var(--accent);font-weight:800}
+  ul.cross li::before{content:"\2715";color:#94a3b8}
+  .note-box{background:var(--accent-soft);border:1px solid #f3c9a8;border-radius:12px;padding:1rem 1.2rem;font-size:.92rem;margin-top:1.2rem}
+  details{border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;background:#fff;overflow:hidden}
+  summary{cursor:pointer;padding:.9rem 1.1rem;font-weight:700;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";color:var(--accent);font-weight:800}
+  details[open] summary::after{content:"\2212"}
+  details .a{padding:0 1.1rem 1rem;color:var(--muted);font-size:.92rem;margin:0}
+  .plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.1rem}
+  .plan{border:1px solid var(--line);border-radius:14px;padding:1.3rem;position:relative}
+  .plan.pop{border-color:var(--accent);box-shadow:0 8px 24px rgba(194,65,12,.12)}
+  .plan h3{margin:0 0 .3rem}
+  .plan .price{font-size:1.3rem;font-weight:800;color:var(--accent)}
+  .plan .price small{font-size:.75rem;color:var(--muted);font-weight:400}
+  .plan ul{font-size:.88rem;color:var(--muted);padding-left:1.1rem;margin:.7rem 0 0}
+  .plan ul li{margin-bottom:.3rem}
+  .badge{position:absolute;top:-.7rem;right:1rem;background:var(--accent);color:#fff;font-size:.72rem;font-weight:700;padding:.2rem .6rem;border-radius:999px}
+  footer{border-top:1px solid var(--line);background:var(--soft);padding:1.6rem 1.25rem;margin-top:2rem}
+  .foot{max-width:1080px;margin:0 auto;display:flex;gap:1rem;justify-content:space-between;flex-wrap:wrap;font-size:.82rem;color:var(--muted)}
+  .foot a{color:var(--muted)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-lang="en">Skip to content</a>
+<a class="skip" href="#main" data-lang="zh">跳到主要內容</a>
+
+<header>
+  <div class="nav">
+    <a class="brand" href="#top">MeshtasticCase</a>
+    <nav class="links" aria-label="Primary">
+      <a href="#features" data-lang="en">Features</a>
+      <a href="#features" data-lang="zh">賣點</a>
+      <a href="#specs" data-lang="en">Specs</a>
+      <a href="#specs" data-lang="zh">規格</a>
+      <a href="#compatibility" data-lang="en">Compatibility</a>
+      <a href="#compatibility" data-lang="zh">相容性</a>
+      <a href="#faq" data-lang="en">FAQ</a>
+      <a href="#faq" data-lang="zh">常見問題</a>
+      <a href="#order" data-lang="en">Order</a>
+      <a href="#order" data-lang="zh">訂購</a>
+    </nav>
+    <button id="langBtn" type="button" aria-label="Switch language">中文</button>
+  </div>
+</header>
+
+<main id="main">
+  <!-- ============ HERO (BLUF) ============ -->
+  <div class="hero" id="top">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">Meshtastic · LoRa Mesh Radio</span>
+        <h1 data-lang="en">Heltec V4 Meshtastic Outdoor Case</h1>
+        <h1 data-lang="zh">Heltec V4 Meshtastic 戶外機殼</h1>
+        <p class="lead" data-lang="en">
+          A precision-fit, 3D-printed enclosure for the Heltec WiFi LoRa 32 V4 — with an
+          18650 battery bay, SMA antenna port, OLED window and passive cooling. Dimensioned
+          from the official STEP model with a 0.3&nbsp;mm assembly tolerance, shipped as a DIY
+          kit and delivered with the fully parametric OpenSCAD source.
+        </p>
+        <p class="lead" data-lang="zh">
+          專為 Heltec WiFi LoRa 32 V4 設計的精密 3D 列印機殼 — 內建 18650 電池倉、SMA 天線接口、
+          OLED 視窗與被動散熱。以官方 STEP 模型實測尺寸開發，預留 0.3&nbsp;mm 組裝容差，
+          出貨為 DIY 套件，並隨附全參數化 OpenSCAD 原始檔。
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="#order" data-lang="en">Pre-order — from US$25</a>
+          <a class="btn primary" href="#order" data-lang="zh">立即訂購 — 起價 US$25</a>
+          <a class="btn ghost" href="#specs" data-lang="en">View full specs</a>
+          <a class="btn ghost" href="#specs" data-lang="zh">查看完整規格</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><b>~50 g</b><span data-lang="en">printed parts</span><span data-lang="zh">印刷件重量</span></div>
+          <div class="stat"><b>2.4 mm</b><span data-lang="en">wall thickness</span><span data-lang="zh">壁厚</span></div>
+          <div class="stat"><b>0.3 mm</b><span data-lang="en">assembly tolerance</span><span data-lang="zh">組裝容差</span></div>
+          <div class="stat"><b>1× 18650</b><span data-lang="en">battery bay</span><span data-lang="zh">電池倉</span></div>
+        </div>
+      </div>
+      <figure class="hero-figure">
+        <img src="assets/hero.png" alt="Exploded view of the Heltec V4 Meshtastic outdoor case: orange printed base with battery bay and amber lid with OLED window">
+        <figcaption data-lang="en">Exploded assembly — printed base and lid, M3 heat-set inserts</figcaption>
+        <figcaption data-lang="zh">分解圖 — 列印底座與上蓋、M3 熱熔螺母</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <!-- ============ USP ============ -->
+  <section id="highlights" aria-labelledby="highlights-title">
+    <h2 data-lang="en" id="highlights-title">Why this case?</h2>
+    <h2 data-lang="zh" id="highlights-title-zh">為什麼選這款機殼？</h2>
+    <p class="section-sub" data-lang="en">Three things matter in the field: it survives, it stays powered, and it keeps cool. This case covers all three.</p>
+    <p class="section-sub" data-lang="zh">戶外佈建只看三件事：耐摔耐用、續航夠久、散熱良好。這款機殼三項都兼顧。</p>
+    <div class="usp">
+      <div class="card">
+        <div class="ico">🛡️</div>
+        <h3 data-lang="en">Drop-safe outdoor build</h3><h3 data-lang="zh">防摔戶外設計</h3>
+        <p data-lang="en">2.4 mm walls printed in PETG or ASA — UV-stable, weather- and impact-resistant for long-term deployment.</p>
+        <p data-lang="zh">2.4 mm 厚壁，PETG 或 ASA 材質，抗 UV、耐候、耐衝擊，適合長期戶外佈建。</p>
+      </div>
+      <div class="card">
+        <div class="ico">🔋</div>
+        <h3 data-lang="en">Fits a full 18650 cell</h3><h3 data-lang="zh">無縫容納 18650 大電池</h3>
+        <p data-lang="en">A dedicated 70×26 mm battery bay keeps a single protected 18650 cell inside — days of off-grid runtime.</p>
+        <p data-lang="zh">專用 70×26 mm 電池倉可放入單顆帶保護板 18650，離線運作可達數天。</p>
+      </div>
+      <div class="card">
+        <div class="ico">🌬️</div>
+        <h3 data-lang="en">Fast passive cooling</h3><h3 data-lang="zh">Heltec V4 專用極速散熱孔</h3>
+        <p data-lang="en">1.5 mm slot vents across the floor, both sides and the rear keep the LoRa radio and ESP32 cool — no fan needed.</p>
+        <p data-lang="zh">底部、兩側與後方 1.5 mm 條狀網孔，讓 LoRa 與 ESP32 持續運作也不易過熱，無需風扇。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURES ============ -->
+  <section id="features" aria-labelledby="features-title">
+    <h2 data-lang="en" id="features-title">Key Features</h2>
+    <h2 data-lang="zh" id="features-title-zh">產品賣點</h2>
+    <p class="section-sub" data-lang="en">Every opening is cut to the real board, so nothing needs filing or drilling.</p>
+    <p class="section-sub" data-lang="zh">所有開孔都依照實體主板尺寸設計，免打磨、免擴孔即可組裝。</p>
+    <div class="feat">
+      <div class="feat-card"><div class="feat-ico">📐</div><h3 data-lang="en">Precision fit</h3><h3 data-lang="zh">精密貼合</h3><p data-lang="en">Dimensioned from the official Heltec STEP model with a 0.3 mm assembly tolerance — snug, glue-free fit.</p><p data-lang="zh">以官方 STEP 模型實測尺寸開發，0.3 mm 組裝容差，密合免膠水。</p></div>
+      <div class="feat-card"><div class="feat-ico">🏔️</div><h3 data-lang="en">Outdoor durable</h3><h3 data-lang="zh">戶外耐用</h3><p data-lang="en">PETG/ASA material — UV-stable, impact-resistant and heat-tolerant.</p><p data-lang="zh">PETG / ASA 材質，抗 UV、耐衝擊、耐高溫。</p></div>
+      <div class="feat-card"><div class="feat-ico">🌀</div><h3 data-lang="en">Passive cooling</h3><h3 data-lang="zh">被動散熱</h3><p data-lang="en">1.5 mm slot vents on the floor, sides and rear for continuous LoRa / ESP32 operation.</p><p data-lang="zh">底部、兩側與後方 1.5 mm 條狀網孔，長時間運作不易過熱。</p></div>
+      <div class="feat-card"><div class="feat-ico">🔋</div><h3 data-lang="en">18650 battery bay</h3><h3 data-lang="zh">18650 電池倉</h3><p data-lang="en">Internal 70×26 mm bay; a single cell keeps the node running for days off-grid.</p><p data-lang="zh">內建 70×26 mm 電池倉，單節電池即可離線運作數天。</p></div>
+      <div class="feat-card"><div class="feat-ico">📡</div><h3 data-lang="en">Antenna freedom</h3><h3 data-lang="zh">天線自由</h3><p data-lang="en">SMA female port (φ6.5 mm opening) accepts high-gain 433 / 868 / 915 MHz antennas.</p><p data-lang="zh">SMA 母座（φ6.5 mm 開孔），支援 433 / 868 / 915 MHz 高增益天線。</p></div>
+      <div class="feat-card"><div class="feat-ico">👁️</div><h3 data-lang="en">OLED & buttons accessible</h3><h3 data-lang="zh">免開蓋操作</h3><p data-lang="en">0.96″ OLED window plus Reset / User button openings — no need to open the case.</p><p data-lang="zh">0.96 吋 OLED 視窗開口，Reset / User 按鈕皆有按壓孔。</p></div>
+      <div class="feat-card"><div class="feat-ico">🔩</div><h3 data-lang="en">Modular & maintainable</h3><h3 data-lang="zh">模組化維護</h3><p data-lang="en">M3 heat-set inserts and screws for repeatable open / close cycles.</p><p data-lang="zh">M3 熱熔螺母＋螺絲固定，可重複拆裝。</p></div>
+      <div class="feat-card"><div class="feat-ico">🪶</div><h3 data-lang="en">Light & portable</h3><h3 data-lang="zh">輕量便攜</h3><p data-lang="en">Printed parts weigh only ~50 g — lighter than metal enclosures.</p><p data-lang="zh">印刷件僅約 50 g，比金屬外殼更輕。</p></div>
+    </div>
+    <div class="gallery">
+      <figure><img src="assets/base.png" alt="3D render of the case base showing battery bay, mounting posts and vent slots" loading="lazy"><figcaption data-lang="en">Base — battery bay & mounting posts</figcaption><figcaption data-lang="zh">底座 — 電池倉與固定柱</figcaption></figure>
+      <figure><img src="assets/lid.png" alt="3D render of the case lid with the OLED window opening" loading="lazy"><figcaption data-lang="en">Lid — OLED window</figcaption><figcaption data-lang="zh">上蓋 — OLED 視窗</figcaption></figure>
+      <figure><img src="assets/fit.png" alt="Fit-check template matching the Heltec V4 board mounting holes" loading="lazy"><figcaption data-lang="en">Fit-check template (included)</figcaption><figcaption data-lang="zh">對位檢查片（隨附）</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ SPECS ============ -->
+  <section id="specs" aria-labelledby="specs-title">
+    <h2 data-lang="en" id="specs-title">Specifications</h2>
+    <h2 data-lang="zh" id="specs-title-zh">規格</h2>
+    <p class="section-sub" data-lang="en">Measured from the official Heltec STEP model and cross-checked with the manufacturer datasheet.</p>
+    <p class="section-sub" data-lang="zh">尺寸以官方 STEP 模型實測，並與官方資料表交叉驗證。</p>
+    <div class="spec-wrap">
+      <div>
+        <table>
+          <thead><tr><th data-lang="en">Parameter</th><th data-lang="en">Value</th><th data-lang="zh">參數</th><th data-lang="zh">數值</th></tr></thead>
+          <tbody>
+            <tr><td><b>Material / 材質</b></td><td>PETG (default) / ASA / ABS — multiple colors</td></tr>
+            <tr><td><b>Assembled size / 組裝尺寸</b></td><td>127.1 × 30.8 × 27.9 mm (lid included)</td></tr>
+            <tr><td><b>Printed weight / 印刷重量</b></td><td>~50 g (excl. hardware &amp; battery)</td></tr>
+            <tr><td><b>Wall / tolerance / 壁厚 / 容差</b></td><td>2.4 mm / 0.3 mm</td></tr>
+            <tr><td><b>Compatible board / 相容主板</b></td><td>Heltec WiFi LoRa 32 V4 (V4.0–V4.3)</td></tr>
+            <tr><td><b>Board cavity / 主板腔</b></td><td>52.3 × 26.0 × 23.1 mm</td></tr>
+            <tr><td><b>Battery / 電池</b></td><td>1× 18650, 3.3–4.2 V (optional; bay 70×26 mm)</td></tr>
+            <tr><td><b>Antenna socket / 天線接口</b></td><td>SMA female (φ6.5 mm opening)</td></tr>
+            <tr><td><b>Openings / 開孔</b></td><td>Type-C 11×6 mm; buttons φ3.5 mm ×2; OLED 25×14 mm</td></tr>
+            <tr><td><b>Mounting / 固定</b></td><td>4× M3 heat-set inserts (φ4.2×5 mm) + M3×6 screws</td></tr>
+            <tr><td><b>Cooling / 散熱</b></td><td>1.5 mm slot vents — floor, sides, rear</td></tr>
+            <tr><td><b>Waterproof / 防水</b></td><td>No — splash-resistant only</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div>
+        <svg viewBox="0 0 470 275" role="img" aria-label="Heltec V4 case dimension drawing: top, front (USB end) and side (SMA) views with all openings and overall sizes" xmlns="http://www.w3.org/2000/svg"><style>.dim{stroke:#1e3a5f;stroke-width:1;}.dlbl{font:600 10px system-ui,sans-serif;fill:#1e3a5f;text-anchor:middle;}.vlbl{font:600 10px system-ui,sans-serif;fill:#1e3a5f;text-anchor:start;}.out{stroke:#1e3a5f;stroke-width:1.6;fill:none;}.open{fill:#dbe7f3;stroke:#1e3a5f;stroke-width:1;}.dash{stroke:#94a3b8;stroke-width:1;stroke-dasharray:4 3;fill:none;}.tlabel{font:700 11px system-ui,sans-serif;fill:#0f172a;}.note{font:9px system-ui,sans-serif;fill:#64748b;}.small{font:8.5px system-ui,sans-serif;fill:#334155;text-anchor:middle;}</style><text x="20" y="20" class="tlabel">TOP VIEW</text><line x1="20" y1="28" x2="20" y2="36" class="dim"/><line x1="274.2" y1="28" x2="274.2" y2="36" class="dim"/><line x1="20" y1="32" x2="274.2" y2="32" class="dim"/><text x="147.1" y="28" class="dlbl">127.1 mm</text><rect x="20" y="40" width="254.2" height="61.6" rx="6" class="out"/><rect x="24.8" y="44.8" width="104.6" height="52.0" class="dash"/><rect x="47.8" y="56.8" width="50.0" height="28.0" class="dash"/><text x="72.8" y="82.8" class="small">OLED 25×14</text><rect x="129.39999999999998" y="44.8" width="140.0" height="52.0" class="dash"/><text x="199.39999999999998" y="67.2" class="small">18650 bay 70×26</text><circle cx="56.019999999999996" cy="56.8" r="7.5" class="open"/><circle cx="56.019999999999996" cy="56.8" r="4.2" class="open"/><circle cx="56.019999999999996" cy="84.8" r="7.5" class="open"/><circle cx="56.019999999999996" cy="84.8" r="4.2" class="open"/><circle cx="114.02" cy="56.8" r="7.5" class="open"/><circle cx="114.02" cy="56.8" r="4.2" class="open"/><circle cx="114.02" cy="84.8" r="7.5" class="open"/><circle cx="114.02" cy="84.8" r="4.2" class="open"/><rect x="39.6" y="54.0" width="3.0" height="33.6" class="open"/><rect x="73.6" y="54.0" width="3.0" height="33.6" class="open"/><rect x="125.6" y="54.0" width="3.0" height="33.6" class="open"/><rect x="175.6" y="54.0" width="3.0" height="33.6" class="open"/><rect x="195.6" y="54.0" width="3.0" height="33.6" class="open"/><rect x="215.6" y="54.0" width="3.0" height="33.6" class="open"/><rect x="235.6" y="54.0" width="3.0" height="33.6" class="open"/><rect x="255.60000000000002" y="54.0" width="3.0" height="33.6" class="open"/><line x1="282.2" y1="40" x2="290.2" y2="40" class="dim"/><line x1="282.2" y1="101.6" x2="290.2" y2="101.6" class="dim"/><line x1="286.2" y1="40" x2="286.2" y2="101.6" class="dim"/><text x="293.2" y="73.8" class="vlbl">30.8 mm</text><text x="20" y="117.6" class="small">4× M3 heat-set inserts φ4.2 × 5 mm</text><text x="20" y="158" class="tlabel">FRONT — USB END</text><line x1="20" y1="162" x2="20" y2="170" class="dim"/><line x1="81.6" y1="162" x2="81.6" y2="170" class="dim"/><line x1="20" y1="166" x2="81.6" y2="166" class="dim"/><text x="50.8" y="162" class="dlbl">30.8 mm</text><rect x="20" y="170" width="61.6" height="55.8" rx="6" class="out"/><rect x="39.8" y="190.3" width="22.0" height="12.0" class="open"/><text x="50.8" y="197.10000000000002" class="small">Type-C 11×6</text><circle cx="50.8" cy="192.38" r="3.5" class="open"/><circle cx="50.8" cy="224.02" r="3.5" class="open"/><text x="50.8" y="239.8" class="small">Reset / User buttons φ3.5 ×2</text><line x1="89.6" y1="170" x2="97.6" y2="170" class="dim"/><line x1="89.6" y1="225.8" x2="97.6" y2="225.8" class="dim"/><line x1="93.6" y1="170" x2="93.6" y2="225.8" class="dim"/><text x="100.6" y="200.9" class="vlbl">27.9 mm</text><text x="140" y="158" class="tlabel">SIDE — SMA SIDE</text><line x1="140" y1="162" x2="140" y2="170" class="dim"/><line x1="394.2" y1="162" x2="394.2" y2="170" class="dim"/><line x1="140" y1="166" x2="394.2" y2="166" class="dim"/><text x="267.1" y="162" class="dlbl">127.1 mm</text><rect x="140" y="170" width="254.2" height="55.8" rx="6" class="out"/><circle cx="218.8" cy="203.0" r="6.5" class="open"/><text x="218.8" y="215.0" class="small">SMA φ6.5</text><line x1="153.1" y1="206" x2="153.1" y2="216" class="open"/><line x1="164.1" y1="206" x2="164.1" y2="216" class="open"/><line x1="175.1" y1="206" x2="175.1" y2="216" class="open"/><line x1="186.1" y1="206" x2="186.1" y2="216" class="open"/><line x1="197.1" y1="206" x2="197.1" y2="216" class="open"/><line x1="208.1" y1="206" x2="208.1" y2="216" class="open"/><line x1="219.1" y1="206" x2="219.1" y2="216" class="open"/><line x1="230.1" y1="206" x2="230.1" y2="216" class="open"/><line x1="241.1" y1="206" x2="241.1" y2="216" class="open"/><line x1="252.1" y1="206" x2="252.1" y2="216" class="open"/><line x1="402.2" y1="170" x2="410.2" y2="170" class="dim"/><line x1="402.2" y1="225.8" x2="410.2" y2="225.8" class="dim"/><line x1="406.2" y1="170" x2="406.2" y2="225.8" class="dim"/><text x="413.2" y="200.9" class="vlbl">27.9 mm</text><text x="20" y="262" class="note">Units: mm · Dimensioned from the official Heltec STEP model; opening positions per manufacturer datasheet.</text></svg>
+      </div>
+    </div>
+    <div class="note-box" data-lang="en"><b>Print profile:</b> 0.2 mm layer height, 30% gyroid infill, no supports required. Base ≈4–5 h, lid ≈2 h at 0.4 mm nozzle.</div>
+    <div class="note-box" data-lang="zh"><b>列印參數：</b>0.2 mm 層高、30% Gyroid 填充、免支撐。底座約 4–5 小時，上蓋約 2 小時（0.4 mm 噴嘴）。</div>
+  </section>
+
+  <!-- ============ COMPATIBILITY ============ -->
+  <section id="compatibility" aria-labelledby="compat-title">
+    <h2 data-lang="en" id="compat-title">What's in the box & compatibility</h2>
+    <h2 data-lang="zh" id="compat-title-zh">內容物與相容性</h2>
+    <div class="two-col">
+      <div class="panel">
+        <h3 data-lang="en">Included</h3><h3 data-lang="zh">套件內含</h3>
+        <ul class="tick">
+          <li data-lang="en">3D-printed base (≈34 g)</li><li data-lang="zh">3D 列印底座（約 34 g）</li>
+          <li data-lang="en">3D-printed lid with OLED window (≈15 g)</li><li data-lang="zh">3D 列印上蓋含 OLED 視窗（約 15 g）</li>
+          <li data-lang="en">4× M3 brass heat-set inserts</li><li data-lang="zh">M3 黃銅熱熔螺母 ×4</li>
+          <li data-lang="en">4× M3×6 stainless screws</li><li data-lang="zh">M3×6 不鏽鋼螺絲 ×4</li>
+          <li data-lang="en">Fit-check template + assembly card</li><li data-lang="zh">對位檢查片＋組裝說明卡</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3 data-lang="en">Not included (buyer supplies)</h3><h3 data-lang="zh">不含（買家自備）</h3>
+        <ul class="tick cross">
+          <li data-lang="en">Heltec WiFi LoRa 32 V4 board</li><li data-lang="zh">Heltec WiFi LoRa 32 V4 主板</li>
+          <li data-lang="en">Antenna (SMA male, 433 / 868 / 915 MHz per region)</li><li data-lang="zh">天線（SMA 公頭，依區域 433 / 868 / 915 MHz）</li>
+          <li data-lang="en">18650 battery cell (3.3–4.2 V, protected)</li><li data-lang="zh">18650 電池芯（3.3–4.2 V，建議帶保護板）</li>
+        </ul>
+        <p style="font-size:.85rem;color:var(--muted);margin-bottom:0" data-lang="en">Optional add-ons: SMA-to-U.FL pigtail, 18650 battery holder, USB-C short cable, M2.5 screw set.</p>
+        <p style="font-size:.85rem;color:var(--muted);margin-bottom:0" data-lang="zh">選配加購：SMA 轉 U.FL 轉接線、18650 電池盒、USB-C 短線、M2.5 螺絲組。</p>
+      </div>
+    </div>
+    <div class="note-box" data-lang="en">
+      <b>Important assembly notes:</b> the V4 board mounting holes are φ2.8 — enlarge them to φ3.2 for M3 screws, or use the M2.5 add-on set. Use M3×6 (M3×8 bottoms out inside the insert). For Meshtastic, use firmware 2.7.20+ and flash the standard V4 target in WebFlasher (no MUI).
+    </div>
+    <div class="note-box" data-lang="zh">
+      <b>重要組裝說明：</b>V4 主板安裝孔為 φ2.8 — M3 螺絲需先將孔擴至 φ3.2，或改用 M2.5 加購組。螺絲請用 M3×6（M3×8 會頂到螺母底）。Meshtastic 建議韌體 2.7.20 以上，於 WebFlasher 選擇一般 V4（不開 MUI）。
+    </div>
+  </section>
+
+  <!-- ============ SOURCE ============ -->
+  <section id="source" aria-labelledby="source-title">
+    <h2 data-lang="en" id="source-title">Made for makers — parametric source included</h2>
+    <h2 data-lang="zh" id="source-title-zh">為 Maker 而生 — 隨附參數化原始檔</h2>
+    <p class="section-sub" data-lang="en">The design is fully parametric OpenSCAD (<code>cad/case_v4_base.scad</code>): wall thickness, tolerance, vents, standoff height, openings and battery bay are all adjustable. Print your own color, tune the fit, or remix it.</p>
+    <p class="section-sub" data-lang="zh">設計為全參數化 OpenSCAD（<code>cad/case_v4_base.scad</code>）：壁厚、容差、散熱孔、螺柱高度、開孔與電池倉皆可調整。可自行印出喜歡的顏色、微調公差或二次創作。</p>
+    <div class="gallery" style="grid-template-columns:repeat(2,1fr)">
+      <figure><img src="assets/cover.png" alt="3D render of the optional transparent OLED cover" loading="lazy"><figcaption data-lang="en">Optional transparent OLED cover</figcaption><figcaption data-lang="zh">選配透明 OLED 蓋片</figcaption></figure>
+      <figure><img src="assets/full.png" alt="3D render of the assembled case" loading="lazy"><figcaption data-lang="en">Assembled view</figcaption><figcaption data-lang="zh">組裝完成視圖</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <h2 data-lang="en" id="faq-title">Frequently Asked Questions</h2>
+    <h2 data-lang="zh" id="faq-title-zh">常見問題</h2>
+
+    <details>
+      <summary data-lang="en">Is this case waterproof?</summary><summary data-lang="zh">這款機殼防水嗎？</summary>
+      <p class="a" data-lang="en">No. It is a dust- and splash-resistant design with ventilation slots. For prolonged heavy-rain exposure, add a silicone gasket and a breathable waterproof membrane.</p>
+      <p class="a" data-lang="zh">不防水。本機殼為防風防塵、防潑濺設計，且為散熱設有通風孔；長時間淋雨請自行加裝矽膠墊圈與透氣防水膜。</p>
+    </details>
+    <details>
+      <summary data-lang="en">Which boards fit? Do I need to flash firmware?</summary><summary data-lang="zh">相容哪些主板？需要刷韌體嗎？</summary>
+      <p class="a" data-lang="en">Designed for the Heltec WiFi LoRa 32 V4 series (V4.0–V4.3, same outline). The board is not included. For Meshtastic, use firmware 2.7.20+; in WebFlasher, select the standard V4 target without enabling MUI.</p>
+      <p class="a" data-lang="zh">專為 Heltec WiFi LoRa 32 V4 系列（V4.0–V4.3，板框相同）設計，不含主板。Meshtastic 建議使用 2.7.20 以上韌體；於 WebFlasher 選擇一般 V4（不開 MUI）。</p>
+    </details>
+    <details>
+      <summary data-lang="en">Do I need to assemble it myself?</summary><summary data-lang="zh">需要自己組裝嗎？</summary>
+      <p class="a" data-lang="en">Yes — about 5–10 minutes: press in the heat-set inserts, mount the board, connect the SMA pigtail, install the battery, and screw on the lid. An assembly card is included.</p>
+      <p class="a" data-lang="zh">需要，約 5–10 分鐘：壓入熱熔螺母 → 放入主板 → 接 SMA 轉接線 → 放入電池 → 鎖上蓋。隨貨附組裝說明卡。</p>
+    </details>
+    <details>
+      <summary data-lang="en">Are the battery and antenna included?</summary><summary data-lang="zh">電池和天線有包含嗎？</summary>
+      <p class="a" data-lang="en">No. The standard listing does not include the battery cell or antenna. An SMA-to-U.FL pigtail and 18650 holder are available as add-ons; choose a 3.3–4.2 V protected 18650 and an SMA male antenna for your region (433/868/915 MHz).</p>
+      <p class="a" data-lang="zh">不含。標準商品不含電池芯與天線。可加購 SMA 轉 U.FL 轉接線與 18650 電池盒；18650 請選 3.3–4.2 V 帶保護板；天線請依區域選購 433/868/915 MHz 的 SMA 公頭天線。</p>
+    </details>
+    <details>
+      <summary data-lang="en">Can I charge via Type-C?</summary><summary data-lang="zh">可以用 Type-C 充電嗎？</summary>
+      <p class="a" data-lang="en">Yes — the 11×6 mm Type-C opening lets you plug in a USB-C cable to charge the board directly.</p>
+      <p class="a" data-lang="zh">可以，機殼預留 11×6 mm Type-C 開孔，可直接插入充電線替主板充電。</p>
+    </details>
+    <details>
+      <summary data-lang="en">The V4 mounting holes are φ2.8. Will M3 screws fit?</summary><summary data-lang="zh">主板孔只有 φ2.8，M3 螺絲鎖不進去？</summary>
+      <p class="a" data-lang="en">Enlarge the board holes to φ3.2 for M3 screws, or use M2.5 screws (add-on). The case is designed for M3×6; M3×8 bottoms out inside the insert.</p>
+      <p class="a" data-lang="zh">將主板孔擴至 φ3.2 即可使用 M3 螺絲，或改用 M2.5 螺絲（可加購）。本機殼以 M3×6 設計，M3×8 會頂到螺母底部。</p>
+    </details>
+    <details>
+      <summary data-lang="en">What print tolerance and quality can I expect?</summary><summary data-lang="zh">列印公差與品質？</summary>
+      <p class="a" data-lang="en">Designed with a 0.3 mm assembly tolerance and printed at 0.2 mm layer height; every unit is checked against a fit-test template before shipping.</p>
+      <p class="a" data-lang="zh">以 0.3 mm 組裝容差設計、0.2 mm 層高印製；出貨前以對位檢查片實測，確保與實體主板密合。</p>
+    </details>
+  </section>
+
+  <!-- ============ ORDER ============ -->
+  <section id="order" aria-labelledby="order-title">
+    <h2 data-lang="en" id="order-title">Pricing & how to order</h2>
+    <h2 data-lang="zh" id="order-title-zh">售價與訂購方式</h2>
+    <p class="section-sub" data-lang="en">Board, antenna and battery cell are never included — you get a precision case kit that fits the hardware you already own.</p>
+    <p class="section-sub" data-lang="zh">商品一律不含主板、天線與電池芯 — 你拿到的是與手上硬體精準搭配的機殼套件。</p>
+    <div class="plans">
+      <div class="plan">
+        <h3 data-lang="en">Plan A — Case Kit</h3><h3 data-lang="zh">方案 A — 機殼套件</h3>
+        <div class="price">US$25–35 <small data-lang="en">(example range)</small><small data-lang="zh">（範例區間）</small></div>
+        <ul>
+          <li data-lang="en">Printed base + lid</li><li data-lang="zh">列印底座＋上蓋</li>
+          <li data-lang="en">4× M3 heat-set inserts + 4× M3×6 screws</li><li data-lang="zh">M3 熱熔螺母 ×4＋M3×6 螺絲 ×4</li>
+          <li data-lang="en">Fit-check template + assembly card</li><li data-lang="zh">對位檢查片＋組裝說明卡</li>
+        </ul>
+      </div>
+      <div class="plan pop">
+        <span class="badge" data-lang="en">Popular</span><span class="badge" data-lang="zh">熱門</span>
+        <h3 data-lang="en">Plan B — Full Kit</h3><h3 data-lang="zh">方案 B — 完整套件</h3>
+        <div class="price">US$45–65 <small data-lang="en">(example range)</small><small data-lang="zh">（範例區間）</small></div>
+        <ul>
+          <li data-lang="en">Everything in Plan A</li><li data-lang="zh">含方案 A 全部內容</li>
+          <li data-lang="en">SMA-to-U.FL pigtail (10–15 cm)</li><li data-lang="zh">SMA 轉 U.FL 轉接線（10–15 cm）</li>
+          <li data-lang="en">18650 battery holder with switch</li><li data-lang="zh">18650 電池盒（帶開關）</li>
+          <li data-lang="en">USB-C short charging cable</li><li data-lang="zh">USB-C 短充電線</li>
+        </ul>
+      </div>
+      <div class="plan">
+        <h3 data-lang="en">Plan C — Custom</h3><h3 data-lang="zh">方案 C — 客製</h3>
+        <div class="price" data-lang="en">Quote</div><div class="price" data-lang="zh">報價</div>
+        <ul>
+          <li data-lang="en">Color / filament choice, nameplate, logo</li><li data-lang="zh">指定顏色／絲材、名稱標籤、Logo</li>
+          <li data-lang="en">M2.5 screw set, extra OLED cover</li><li data-lang="zh">M2.5 螺絲組、加購 OLED 透明蓋</li>
+        </ul>
+      </div>
+    </div>
+    <div class="cta">
+      <!-- TODO: replace placeholder links with your Etsy / eBay listing URLs -->
+      <a class="btn primary" href="#order" data-lang="en">Order on Etsy — coming soon</a>
+      <a class="btn primary" href="#order" data-lang="zh">Etsy 訂購 — 即將上架</a>
+      <a class="btn ghost" href="mailto:hello@example.com" data-lang="en">Ask a question</a>
+      <a class="btn ghost" href="mailto:hello@example.com" data-lang="zh">聯絡我們</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <span>© 2026 MeshtasticCase. <span data-lang="en">Independent third-party accessory — not affiliated with Heltec.</span><span data-lang="zh">獨立第三方配件，與 Heltec 無關。</span></span>
+    <span data-lang="en">Heltec is a trademark of Heltec Automation.</span><span data-lang="zh">Heltec 為 Heltec Automation 之商標。</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  function getParam(name) {
+    try { return new URLSearchParams(window.location.search).get(name); } catch (e) { return null; }
+  }
+  var stored = null;
+  try { stored = localStorage.getItem("lang"); } catch (e) {}
+  var param = getParam("lang");
+  var lang = (param === "zh" || param === "en") ? param
+    : (stored === "zh" || stored === "en") ? stored
+    : ((navigator.language || "").toLowerCase().indexOf("zh") === 0 ? "zh" : "en");
+  var btn = document.getElementById("langBtn");
+  function apply(l) {
+    lang = l;
+    document.documentElement.lang = (l === "zh") ? "zh-Hant" : "en";
+    document.querySelectorAll("[data-lang]").forEach(function (el) {
+      el.hidden = (el.getAttribute("data-lang") !== l);
+    });
+    if (btn) { btn.textContent = (l === "zh") ? "EN" : "中文"; }
+    try { localStorage.setItem("lang", l); } catch (e) {}
+  }
+  if (btn) { btn.addEventListener("click", function () { apply(lang === "en" ? "zh" : "en"); }); }
+  apply(lang);
+})();
+</script>
+</body>
+</html>
+

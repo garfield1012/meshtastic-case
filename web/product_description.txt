@@ -1,0 +1,183 @@
+================================================================================
+Heltec V4 Meshtastic 戶外 3D 列印機殼 — 商品上架文案（繁體中文版）
+================================================================================
+
+【標題 / Title】
+Heltec V4 Meshtastic 戶外 3D 列印機殼 — 18650 電池倉｜SMA 天線接口｜OLED 視窗｜全參數化設計
+
+【一句話摘要 / Introduction】
+本機殼專為 Heltec WiFi LoRa 32 V4 開發：以官方 STEP 模型實測尺寸設計，提供 2.4mm 厚壁防護、1.5mm 條狀散熱網孔、18650 電池倉與標準 SMA 天線接口，讓你的 Meshtastic 節點在戶外長時間穩定運作。全參數化 OpenSCAD 原始檔，支援顏色與細節客製。
+
+【產品賣點 / Key Features】
+- 專板專用：官方 STEP 模型實測尺寸開發，0.3mm 組裝容差，Heltec V4 密合安裝、免膠水。
+- 戶外耐用：PETG / ASA 材質，抗 UV、耐候、抗衝擊，適合長期戶外佈建。
+- 被動散熱：底部、兩側與後方 1.5mm 條狀網孔，LoRa / ESP32 連續運作不易過熱。
+- 長效續航：18650 電池倉（70×26mm），單節電池即可離線運作數天。
+- 天線自由：SMA 母座（φ6.5mm 開孔），支援 433 / 868 / 915 MHz 高增益天線，輕鬆拉長通訊距離。
+- 免開蓋操作：0.96 吋 OLED 視窗開口，Reset / User 按鈕皆有按壓孔。
+- 模組化維護：M3 熱熔螺母＋螺絲固定，可重複拆裝。
+- 輕量便攜：印刷件僅約 50 g，比金屬外殼更輕，適合隨身 / 車載節點。
+
+【規格 / Specifications】
+| 參數 | 說明 |
+|---|---|
+| 外殼材質 | PETG（預設）／ ASA／ABS，多色可選 |
+| 組裝後尺寸 | 約 127.1 × 30.8 × 27.9 mm（含上蓋） |
+| 重量 | 印刷件約 50 g（不含五金與電池） |
+| 壁厚 / 容差 | 2.4 mm / 0.3 mm |
+| 相容主板 | Heltec WiFi LoRa 32 V4（V4.0–V4.3，板框相同） |
+| 主板腔 | 52.3 × 26.0 × 23.1 mm |
+| 電池 | 1×18650（3.3–4.2V，選配；電池盒空間 70×26mm） |
+| 天線接口 | SMA 母座（開孔 φ6.5 mm） |
+| 開孔 | Type-C 11×6 mm；按鈕 φ3.5 mm ×2；OLED 視窗 25×14 mm |
+| 固定方式 | 4× M3 熱熔螺母（預留孔 φ4.2×5 mm）＋ M3×6 螺絲 |
+| 散熱 | 1.5 mm 條狀網孔（底部／兩側／後方） |
+| 防水等級 | 無（防潑濺設計，不防水） |
+
+【特性 / Characteristics】
+| 項目 | 數值 |
+|---|---|
+| 列印技術 | FDM 3D 列印，0.2 mm 層高 |
+| 印刷重量 | 底座 ≈34 g ／ 上蓋 ≈15 g |
+| 支援頻段 | 433 / 868 / 915 MHz（依區域天線） |
+| LoRa 發射功率 | 由主板決定（V4 最高 28±1 dBm，依韌體與當地法規） |
+| 出貨狀態 | 已對位測試，附對位檢查片與組裝說明卡 |
+
+【內容物 / Packing List】
+| 項目 | 數量 |
+|---|---|
+| 3D 列印底座 | ×1 |
+| 3D 列印上蓋 | ×1 |
+| M3 熱熔螺母 | ×4 |
+| M3×6 螺絲 | ×4 |
+| 對位檢查片 | ×1（測試用） |
+| SMA 轉 U.FL 轉接線 | 選配 ×1 |
+| 18650 電池盒 | 選配 ×1 |
+| 18650 電池 | 選配 ×1 |
+| Heltec V4 主板 | 不含（需自備） |
+| 天線 | 不含（需自備，SMA 公頭） |
+
+【適用對象 / Who It's For】
+- Meshtastic 玩家與 LoRa 通訊愛好者
+- 登山、徒步、露營、越野等 off-grid 通訊需求
+- 緊急應變與災害備援團隊
+- 活動場地（festival / event）臨時 Mesh 網路佈建
+- 喜歡自組、可自行微調的 Maker 社群
+
+【常見問題 / FAQ】
+Q1. 這款機殼防水嗎？
+A1. 不防水。本機殼為防風防塵、防潑濺設計，且為散熱設有通風孔；長時間淋雨環境請自行加裝矽膠墊圈與透氣防水膜。
+
+Q2. 相容哪些主板？需要刷韌體嗎？
+A2. 專為 Heltec WiFi LoRa 32 V4 系列（V4.0–V4.3）設計，不含主板。Meshtastic 建議使用 2.7.20 以上韌體；於 WebFlasher 選擇一般 V4 目標（不開 MUI）即可。
+
+Q3. 需要自己組裝嗎？
+A3. 需要，約 5–10 分鐘：壓入熱熔螺母 → 放入主板 → 接 SMA 轉接線 → 放入電池 → 鎖上蓋。隨貨附組裝說明卡。
+
+Q4. 電池和天線有包含嗎？
+A4. 標準商品不含電池芯與天線。可加購 SMA 轉 U.FL 轉接線與 18650 電池盒；18650 請選 3.3–4.2V；天線請依區域選購 433 / 868 / 915 MHz 的 SMA 公頭天線。
+
+Q5. 可以用 Type-C 充電嗎？
+A5. 可以，機殼預留 11×6 mm Type-C 開孔，可直接插入充電線替主板充電。
+
+Q6. 主板固定孔只有 φ2.8，M3 螺絲鎖不進去？
+A6. 將主板孔擴至 φ3.2 即可使用 M3 螺絲，或改用 M2.5 螺絲（可加購）。
+
+Q7. 列印公差與品質？
+A7. 以 0.3 mm 組裝容差設計、0.2 mm 層高印製；出貨前以對位檢查片實測，確保與實體主板密合。
+
+【運送注意 / Shipping Notes】
+- 18650 電池為選配，受鋰電池寄送法規限制，可能增加運費或部分地區無法寄送，下單前請確認。
+
+--------------------------------------------------------------------------------
+
+================================================================================
+Heltec V4 Meshtastic Outdoor 3D-Printed Case — Product Listing (English)
+================================================================================
+
+【Title】
+Heltec V4 Meshtastic Outdoor 3D-Printed Case — 18650 Battery Bay | SMA Antenna Port | OLED Window | Parametric Design
+
+【Introduction】
+This case is built specifically for the Heltec WiFi LoRa 32 V4, dimensioned from the official STEP model. It combines 2.4mm thick protective walls, 1.5mm cooling vents, an 18650 battery bay, and a standard SMA antenna port to keep your Meshtastic node running reliably outdoors. The fully parametric OpenSCAD source supports color and detail customization.
+
+【Key Features】
+- Made for the V4: dimensioned from the official STEP model with a 0.3mm assembly tolerance — snug, glue-free fit.
+- Outdoor tough: PETG/ASA material, UV-stable, weather- and impact-resistant for long-term deployment.
+- Passive cooling: 1.5mm vent slots across the floor, sides, and rear keep the LoRa radio and ESP32 cool.
+- All-day power: internal 18650 bay (70×26mm) lets a single cell run your node for days off-grid.
+- Antenna freedom: SMA female socket (φ6.5mm opening) accepts high-gain 433/868/915 MHz antennas.
+- No need to open the case: 0.96" OLED window plus accessible Reset/User button openings.
+- Modular & maintainable: M3 heat-set inserts and screws for repeatable open/close.
+- Light & portable: printed parts weigh only ~50 g — lighter than metal enclosures.
+
+【Specifications】
+| Parameter | Description |
+|---|---|
+| Material | PETG (default) / ASA / ABS, multiple colors |
+| Assembled size | approx. 127.1 × 30.8 × 27.9 mm (lid included) |
+| Weight | printed parts approx. 50 g (excl. hardware & battery) |
+| Wall / tolerance | 2.4 mm / 0.3 mm |
+| Compatible board | Heltec WiFi LoRa 32 V4 (V4.0–V4.3, same outline) |
+| Board cavity | 52.3 × 26.0 × 23.1 mm |
+| Battery | 1×18650 (3.3–4.2V, optional; bay 70×26mm) |
+| Antenna socket | SMA female (φ6.5mm opening) |
+| Openings | Type-C 11×6 mm; buttons φ3.5 mm ×2; OLED window 25×14 mm |
+| Mounting | 4× M3 heat-set inserts (φ4.2×5 mm) + M3×6 screws |
+| Cooling | 1.5mm vent slots (floor / sides / rear) |
+| Waterproof rating | None (splash-resistant design, not waterproof) |
+
+【Characteristics】
+| Item | Value |
+|---|---|
+| Print technology | FDM 3D printing, 0.2mm layer height |
+| Print weight | base ≈34 g / lid ≈15 g |
+| Frequency support | 433 / 868 / 915 MHz (antenna depends on region) |
+| LoRa TX power | set by the board (V4 up to 28±1 dBm, per firmware & local regulations) |
+| Shipping condition | fit-tested; includes check template & assembly card |
+
+【Packing List】
+| Item | Quantity |
+|---|---|
+| 3D-printed base | ×1 |
+| 3D-printed lid | ×1 |
+| M3 heat-set inserts | ×4 |
+| M3×6 screws | ×4 |
+| Fit-check template | ×1 (for testing) |
+| SMA-to-U.FL pigtail | optional ×1 |
+| 18650 battery holder | optional ×1 |
+| 18650 battery | optional ×1 |
+| Heltec V4 board | NOT included |
+| Antenna | NOT included (SMA male) |
+
+【Who It's For】
+- Meshtastic enthusiasts and LoRa radio hobbyists
+- Hikers, campers, and overland travelers needing off-grid comms
+- Emergency preparedness and disaster-response teams
+- Event organizers setting up temporary mesh networks
+- Makers who enjoy building and customizing their own gear
+
+【FAQ】
+Q1. Is this case waterproof?
+A1. No. It is a dust- and splash-resistant design with ventilation slots. For prolonged heavy-rain exposure, we recommend adding a silicone gasket and a breathable waterproof membrane.
+
+Q2. Which boards does it fit? Do I need to flash firmware?
+A2. It is designed for the Heltec WiFi LoRa 32 V4 series (V4.0–V4.3). The board is not included. For Meshtastic, use firmware 2.7.20 or newer; in WebFlasher, select the standard V4 target (without enabling MUI).
+
+Q3. Do I need to assemble it myself?
+A3. Yes — about 5–10 minutes: press in the heat-set inserts, mount the board, connect the SMA pigtail, install the battery, and screw on the lid. An assembly card is included.
+
+Q4. Are the battery and antenna included?
+A4. No. The standard listing does not include the battery cell or antenna. An SMA-to-U.FL pigtail and 18650 holder are available as add-ons; choose a 3.3–4.2V 18650 and an SMA male antenna for your region (433/868/915 MHz).
+
+Q5. Can I charge via Type-C?
+A5. Yes — the 11×6 mm Type-C opening lets you plug in a USB-C cable to charge the board directly.
+
+Q6. My board holes are only φ2.8; M3 screws won't fit.
+A6. Enlarge the board holes to φ3.2 for M3 screws, or use M2.5 screws instead (available as an add-on).
+
+Q7. What about print tolerance and quality?
+A7. Designed with a 0.3mm assembly tolerance and printed at 0.2mm layer height; every batch is checked against a fit-test template before shipping.
+
+【Shipping Notes】
+- The 18650 battery is optional. Due to lithium-battery shipping regulations, it may increase shipping cost or be unavailable in some regions. Please confirm before ordering.

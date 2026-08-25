@@ -2,3 +2,5 @@
 .tmp/
 *.stl
 *.png
+
+!web/assets/*.png
