@@ -28,8 +28,9 @@ const canonicalURL = new URL(`/${lang}/404/`, Astro.site).href;
     <Header />
     <main class="flex items-center justify-center py-32">
       <div class="text-center">
-        <p class="font-display text-7xl font-medium text-stone-300">404</p>
-        <h1 class="mt-4 font-display text-2xl font-medium text-ink-900">{t.notFound.title}</h1>
+        <p class="font-mono text-8xl font-bold tracking-tight text-ink-900">404</p>
+        <span class="mt-4 inline-block border-2 border-ink-900 bg-accent px-4 py-1 font-mono text-sm font-bold uppercase tracking-wide">Error</span>
+        <h1 class="mt-6 font-mono text-2xl font-bold uppercase text-ink-900">{t.notFound.title}</h1>
         <p class="mt-2 text-stone-600">{t.notFound.message}</p>
         <div class="mt-8">
           <Button href={`/${lang}/`} variant="primary">{t.notFound.backHome}</Button>

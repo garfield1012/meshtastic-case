@@ -7,56 +7,47 @@ const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 ---
 
-<section class="relative bg-paper">
+<section class="border-b-4 border-ink-900 bg-ink-900 text-white">
   <div class="mx-auto max-w-7xl px-6 pb-16 pt-20 lg:px-8 lg:pb-24 lg:pt-28">
     <div class="mx-auto max-w-4xl text-center">
-      <p class="eyebrow">{t.hero.eyebrow}</p>
-      <h1 class="mt-6 font-display text-5xl font-medium tracking-tight text-ink-900 sm:text-6xl lg:text-7xl">
+      <p class="eyebrow text-accent"><span class="mr-2" aria-hidden="true">▮</span>{t.hero.eyebrow}</p>
+      <h1 class="mt-6 font-mono text-4xl font-bold uppercase leading-tight tracking-tight sm:text-5xl lg:text-6xl">
         {t.hero.headline}
       </h1>
-      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-stone-600">{t.hero.subtext}</p>
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-white/75">{t.hero.subtext}</p>
 
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
-        <span class="text-2xl font-medium tracking-tight text-ink-900">{t.hero.price}</span>
-        <span class="text-sm text-stone-500">{t.hero.priceNote}</span>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+        <span class="border-2 border-white bg-accent px-5 py-2 font-mono text-2xl font-bold text-ink-900">{t.hero.price}</span>
+        <span class="font-mono text-xs font-bold uppercase tracking-wide text-white/60">{t.hero.priceNote}</span>
       </div>
 
-      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-5 gap-y-4">
         <a
           href={STORE_URL}
-          class="group inline-flex items-center gap-2 rounded-full bg-ink-900 px-8 py-3.5 text-sm font-medium text-white transition-colors hover:bg-stone-700"
+          class="inline-flex items-center gap-2 border-2 border-white bg-accent px-8 py-3.5 font-mono text-sm font-bold uppercase tracking-wide text-ink-900 shadow-[6px_6px_0_0_rgba(255,255,255,0.85)] transition-all duration-100 hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-white hover:shadow-[3px_3px_0_0_rgba(255,255,255,0.85)]"
         >
           {t.hero.ctaPrimary}
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" class="size-4" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </a>
-        <a href="#showcase" class="inline-flex items-center gap-1 text-sm font-medium text-ink-900 underline decoration-stone-300 underline-offset-4 transition-colors hover:decoration-ink-900">
+        <a href="#showcase" class="inline-flex items-center gap-1 border-2 border-white px-8 py-3.5 font-mono text-sm font-bold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-ink-900">
           {t.hero.ctaSecondary}
         </a>
       </div>
 
-      <div class="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-stone-500">
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 font-mono text-xs font-bold uppercase tracking-wide text-white/60">
         {t.hero.trust.map((item, i) => (
           <span class="flex items-center gap-5">
-            {i > 0 && <span class="text-stone-300" aria-hidden="true">·</span>}
+            {i > 0 && <span class="text-accent" aria-hidden="true">◆</span>}
             {item.label}
           </span>
         ))}
       </div>
     </div>
 
-    <div class="product-frame mx-auto mt-14 max-w-5xl shadow-sm" role="img" aria-label={t.hero.imageAlt}>
-      <div class="flex aspect-[4/3] items-center justify-center lg:aspect-[21/9]">
-        <div class="text-center">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="mx-auto size-11 text-stone-300" aria-hidden="true">
-            <rect x="3" y="3" width="18" height="18" rx="3" />
-            <circle cx="9" cy="9" r="2" />
-            <path d="m21 15-3.5-3.5a2 2 0 0 0-2.8 0L6 20" />
-          </svg>
-          <p class="mt-4 text-sm text-stone-400">{t.hero.imageHint}</p>
-        </div>
-      </div>
+    <div class="product-frame mx-auto mt-14 max-w-5xl border-white shadow-[10px_10px_0_0_#ffe600]">
+      <img src="/assets/hero.svg" alt={t.hero.imageAlt} class="aspect-[4/3] w-full object-cover lg:aspect-[21/9]" />
     </div>
   </div>
 </section>

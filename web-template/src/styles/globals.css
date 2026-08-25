@@ -2,23 +2,23 @@
 @plugin "@tailwindcss/typography";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", ui-serif, Georgia, serif;
-  --font-mono: "Geist Mono", ui-monospace, monospace;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 
-  /* Minimal editorial (indie brand) palette */
-  --color-paper: #faf9f7;
-  --color-accent: #a14d2e;
-  --color-accent-dark: #7c3a1e;
-  --color-accent-light: #c9704c;
-  --color-ink-700: #44403c;
-  --color-ink-800: #292524;
-  --color-ink-900: #1c1917;
-  /* 舊 navy / orange token 保留做 alias，避免改漏 */
-  --color-navy-700: #44403c;
-  --color-navy-800: #292524;
-  --color-navy-900: #1c1917;
-  --color-brand-orange: #a14d2e;
+  /* Brutalist palette */
+  --color-paper: #ffffff;
+  --color-accent: #ffe600;
+  --color-accent-dark: #ffd000;
+  --color-accent-light: #fff066;
+  --color-ink-700: #333333;
+  --color-ink-800: #111111;
+  --color-ink-900: #000000;
+  /* 舊 token 保留做 alias */
+  --color-navy-700: #333333;
+  --color-navy-800: #111111;
+  --color-navy-900: #000000;
+  --color-brand-orange: #ff4d00;
 }
 
 @layer base {
@@ -43,32 +43,25 @@
   }
 
   .product-frame {
-    @apply relative overflow-hidden rounded-3xl border border-stone-200 bg-white;
+    @apply relative overflow-hidden border-2 border-ink-900 bg-white;
   }
 
   .eyebrow {
-    @apply text-xs font-medium uppercase tracking-[0.22em] text-accent;
+    @apply font-mono text-xs font-bold uppercase tracking-[0.18em] text-ink-900;
   }
 }
 
-/*
- * Modern article prose.
- * Unlayered rules so they intentionally win over the typography plugin's
- * `:where()` utilities and give long-form content a clean editorial feel:
- * readable line-height, restrained headings, accent links, styled quotes/code.
- */
+/* Blog prose — 轉做黑白粗獷風 */
 .prose {
-  font-size: 1.0625rem; /* 17px */
+  font-size: 1.0625rem;
   line-height: 1.75;
-  color: #57534e; /* stone-600 */
+  color: #333333;
 }
-
-/* Headings — restrained weight, tight tracking, generous spacing */
 .prose h2,
 .prose h3,
 .prose h4 {
-  color: #1c1917; /* ink-900 */
-  font-weight: 600;
+  color: #000000;
+  font-weight: 700;
   letter-spacing: -0.02em;
   scroll-margin-top: 6rem;
 }
@@ -84,49 +77,31 @@
   font-size: 1.25rem;
   line-height: 1.4;
 }
-
-/* Paragraphs */
 .prose p {
   margin-top: 1.25rem;
   margin-bottom: 1.25rem;
 }
-
-/* Links — animated underline instead of default heavy blue */
 .prose a {
-  color: #a14d2e; /* accent */
-  font-weight: 500;
-  text-decoration: none;
-  background-image: linear-gradient(currentColor, currentColor);
-  background-size: 0% 1.5px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size 0.2s ease;
+  color: #000000;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
 }
-.prose a:hover {
-  background-size: 100% 1.5px;
-}
-
-/* Bold emphasis — weight, not black */
 .prose strong {
-  font-weight: 600;
-  color: #1c1917;
+  font-weight: 700;
+  color: #000000;
 }
-
-/* Blockquote — editorial pull-quote */
 .prose blockquote {
   margin: 2rem 0;
   padding: 1.25rem 1.5rem;
-  border-left: 4px solid #a14d2e;
-  border-radius: 0 0.75rem 0.75rem 0;
-  background: rgba(161, 77, 46, 0.06);
-  font-style: normal;
-  color: #57534e;
+  border-left: 6px solid #000000;
+  background: #ffe600;
+  color: #000000;
 }
 .prose blockquote p {
   margin: 0;
 }
-
-/* Lists */
 .prose ul,
 .prose ol {
   padding-left: 1.25rem;
@@ -142,28 +117,24 @@
   margin: 0;
 }
 .prose ul ::marker {
-  color: #a14d2e;
+  color: #000000;
 }
-
-/* Inline code */
 .prose :not(pre) > code {
-  border-radius: 0.375rem;
-  background: #f5f5f4;
+  border-radius: 0;
+  background: #ffe600;
   padding: 0.15rem 0.4rem;
   font-size: 0.875em;
-  color: #1c1917;
+  color: #000000;
   font-family: var(--font-mono);
-  border: 1px solid #e7e5e4;
+  border: 2px solid #000000;
   font-weight: 400;
 }
-
-/* Code blocks */
 .prose pre {
   margin: 1.75rem 0;
-  border-radius: 0.75rem;
+  border: 2px solid #000000;
   padding: 1.25rem 1.5rem;
-  background: #1c1917;
-  color: #e7e5e4;
+  background: #000000;
+  color: #ffffff;
   overflow-x: auto;
   font-size: 0.875rem;
   line-height: 1.7;
@@ -176,21 +147,16 @@
   font-size: inherit;
   font-weight: 400;
 }
-
-/* Horizontal rule */
 .prose hr {
   margin: 2.5rem 0;
-  border-color: #e7e5e4;
+  border-color: #000000;
 }
-
-/* Images */
 .prose img {
-  border-radius: 0.75rem;
+  border-radius: 0;
+  border: 2px solid #000000;
 }
-
-/* Task-list checkboxes */
 .prose input[type="checkbox"] {
-  accent-color: #a14d2e;
+  accent-color: #000000;
   margin-right: 0.5rem;
   transform: translateY(1px);
 }

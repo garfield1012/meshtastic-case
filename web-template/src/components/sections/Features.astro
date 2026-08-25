@@ -9,17 +9,17 @@ const t = useTranslations(lang);
 
 <Section id="features" background="subtle">
   <div class="max-w-2xl">
-    <p class="eyebrow">{t.features.eyebrow}</p>
-    <h2 class="mt-4 font-display text-4xl font-medium tracking-tight text-ink-900 sm:text-5xl">{t.features.headline}</h2>
-    <p class="mt-4 text-lg text-stone-600">{t.features.subtext}</p>
+    <p class="eyebrow"><span class="mr-2" aria-hidden="true">▮</span>{t.features.eyebrow}</p>
+    <h2 class="mt-4 font-mono text-3xl font-bold uppercase leading-tight tracking-tight text-ink-900 sm:text-4xl">{t.features.headline}</h2>
+    <p class="mt-4 text-lg text-stone-700">{t.features.subtext}</p>
   </div>
 
-  <div class="mt-14 grid gap-x-12 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+  <div class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
     {t.features.cards.map((card) => (
-      <div class="border-t border-stone-200 pt-7">
-        <span class="text-2xl">{card.icon}</span>
-        <h3 class="mt-4 font-display text-xl font-medium text-ink-900">{card.title}</h3>
-        <p class="mt-2 text-sm leading-relaxed text-stone-600">{card.text}</p>
+      <div class="border-2 border-ink-900 bg-white p-6 shadow-[6px_6px_0_0_#000]">
+        <span class="flex size-12 items-center justify-center border-2 border-ink-900 bg-accent text-2xl">{card.icon}</span>
+        <h3 class="mt-5 font-mono text-base font-bold uppercase tracking-tight text-ink-900">{card.title}</h3>
+        <p class="mt-2 text-sm leading-relaxed text-stone-700">{card.text}</p>
       </div>
     ))}
   </div>
