@@ -9,21 +9,21 @@ const t = useTranslations(lang);
 ---
 
 <Section id="buy">
-  <div class="rounded-3xl bg-gradient-to-b from-navy-900 via-navy-800 to-accent-dark px-8 py-16 text-center shadow-xl">
-    <p class="text-sm font-medium uppercase tracking-widest text-sky-300">{t.buy.eyebrow}</p>
-    <h2 class="mx-auto mt-4 max-w-2xl text-3xl font-semibold tracking-tight text-white sm:text-4xl">{t.buy.headline}</h2>
-    <p class="mx-auto mt-4 max-w-xl text-lg text-slate-200">{t.buy.subtext}</p>
+  <div class="rounded-3xl border border-stone-200 bg-white px-8 py-16 text-center shadow-sm">
+    <p class="eyebrow">{t.buy.eyebrow}</p>
+    <h2 class="mx-auto mt-4 max-w-2xl font-display text-4xl font-medium tracking-tight text-ink-900 sm:text-5xl">{t.buy.headline}</h2>
+    <p class="mx-auto mt-4 max-w-xl text-lg text-stone-600">{t.buy.subtext}</p>
 
-    <div class="mt-9 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-      <span class="text-5xl font-bold tracking-tight text-brand-orange">{t.buy.price}</span>
-      <span class="text-sm text-sky-300">{t.buy.priceNote}</span>
+    <div class="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+      <span class="text-3xl font-medium tracking-tight text-ink-900">{t.buy.price}</span>
+      <span class="text-sm text-stone-500">{t.buy.priceNote}</span>
     </div>
 
     <div class="mx-auto mt-9 max-w-xl">
-      <p class="text-sm font-medium text-sky-200">{t.buy.optionsLabel}</p>
+      <p class="text-xs font-medium uppercase tracking-[0.18em] text-stone-500">{t.buy.optionsLabel}</p>
       <div class="mt-4 flex flex-wrap items-center justify-center gap-3">
         {t.buy.options.map((option) => (
-          <button type="button" class="rounded-full border border-white/25 bg-white/5 px-5 py-2 text-sm font-medium text-white transition-colors hover:border-white/60 hover:bg-white/10">
+          <button type="button" class="rounded-full border border-stone-300 px-5 py-2 text-sm text-stone-700 transition-colors hover:border-ink-900 hover:text-ink-900">
             {option}
           </button>
         ))}
@@ -33,14 +33,14 @@ const t = useTranslations(lang);
     <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
       <a
         href={STORE_URL}
-        class="group inline-flex items-center justify-center gap-2 rounded-xl bg-brand-orange px-9 py-4 text-base font-semibold text-white shadow-lg shadow-orange-900/40 transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-500 hover:shadow-xl"
+        class="group inline-flex items-center gap-2 rounded-full bg-ink-900 px-9 py-3.5 text-sm font-medium text-white transition-colors hover:bg-stone-700"
       >
         {t.buy.ctaPrimary}
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="size-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
       </a>
-      <a href={STORE_URL} class="inline-flex items-center gap-2 rounded-xl border-2 border-white/30 px-9 py-4 text-base font-semibold text-white transition-all duration-300 hover:border-white/60 hover:bg-white/10">
+      <a href={STORE_URL} class="inline-flex items-center gap-2 rounded-full border border-stone-300 px-9 py-3.5 text-sm font-medium text-ink-900 transition-colors hover:border-ink-900 hover:bg-stone-100">
         {t.buy.ctaSecondary}
       </a>
     </div>

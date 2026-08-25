@@ -9,56 +9,45 @@ const copyright = t.footer.copyright.replace("{year}", String(currentYear));
 
 const sitemap = [
   { label: t.nav.features, href: `/${lang}/#features` },
+  { label: t.nav.specs, href: `/${lang}/#specs` },
+  { label: t.nav.buy, href: `/${lang}/#buy` },
   { label: t.nav.faq, href: `/${lang}/#faq` },
-  { label: t.nav.contact, href: `/${lang}/#contact` },
 ];
 ---
 
-<footer class="bg-navy-900 text-slate-300">
-  <div class="mx-auto max-w-7xl px-6 py-14 lg:px-8">
-    <div class="grid gap-10 md:grid-cols-12">
-      <div class="md:col-span-4">
-        <div class="flex items-center gap-2">
-          <span class="flex size-8 items-center justify-center rounded-lg bg-gradient-to-b from-accent to-accent-dark text-sm font-bold text-white shadow-sm shadow-accent/30">
-            {t.site.title.charAt(0).toUpperCase()}
-          </span>
-          <span class="text-base font-bold tracking-tight text-white">{t.site.title}</span>
-        </div>
-        <p class="mt-4 max-w-xs text-sm leading-relaxed text-slate-400">{t.footer.tagline}</p>
+<footer class="border-t border-stone-200 bg-paper">
+  <div class="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+    <div class="grid gap-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="font-display text-xl font-semibold tracking-tight text-ink-900">{t.site.title}</p>
+        <p class="mt-3 max-w-sm text-sm leading-relaxed text-stone-600">{t.footer.tagline}</p>
       </div>
 
       <div class="md:col-span-3">
-        <h3 class="text-sm font-semibold text-white">{t.nav.features}</h3>
+        <h3 class="text-xs font-medium uppercase tracking-[0.18em] text-stone-500">Menu</h3>
         <ul class="mt-4 space-y-3">
           {sitemap.map((item) => (
             <li>
-              <a href={item.href} class="text-sm text-slate-300 transition-colors hover:text-white">{item.label}</a>
+              <a href={item.href} class="text-sm text-stone-600 transition-colors hover:text-ink-900">{item.label}</a>
             </li>
           ))}
         </ul>
       </div>
 
-      <div class="md:col-span-5">
-        <h3 class="text-sm font-semibold text-white">{t.nav.contact}</h3>
-        <ul class="mt-4 space-y-3.5">
-          <li class="flex items-start gap-3">
-            <span class="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-lg bg-white/5 text-sky-300">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" class="size-4" aria-hidden="true">
-                <rect x="2" y="4" width="20" height="16" rx="2" />
-                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-              </svg>
-            </span>
-            <span class="text-sm">
-              <span class="block text-xs text-slate-500">Email</span>
-              <a href={`mailto:${t.contact.email}`} class="text-slate-300 transition-colors hover:text-white">{t.contact.email}</a>
-            </span>
+      <div class="md:col-span-4">
+        <h3 class="text-xs font-medium uppercase tracking-[0.18em] text-stone-500">Contact</h3>
+        <ul class="mt-4 space-y-3">
+          <li>
+            <a href={`mailto:${t.contact.email}`} class="text-sm text-stone-600 underline decoration-stone-300 underline-offset-4 transition-colors hover:text-ink-900 hover:decoration-ink-900">
+              {t.contact.email}
+            </a>
           </li>
         </ul>
       </div>
     </div>
 
-    <div class="mt-12 flex flex-col gap-2 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
-      <p class="text-sm text-slate-400">{copyright}</p>
+    <div class="mt-14 flex flex-col gap-2 border-t border-stone-200 pt-8 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-sm text-stone-500">{copyright}</p>
     </div>
   </div>
 </footer>

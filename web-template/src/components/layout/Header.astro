@@ -18,60 +18,59 @@ const swapLang = (to: string) =>
     ? `/${to}` + pathname.slice(`/${lang}`.length)
     : `/${to}/`;
 
-const linkClass = "whitespace-nowrap text-sm text-slate-600 hover:text-accent transition-colors";
+const linkClass = "whitespace-nowrap text-sm text-stone-600 transition-colors hover:text-ink-900";
 const langLinkClass = (active: boolean) =>
   active
-    ? "rounded-full bg-white px-2.5 py-1 text-accent shadow-sm"
-    : "rounded-full px-2.5 py-1 text-slate-500 transition-colors hover:text-accent";
+    ? "font-medium text-ink-900"
+    : "text-stone-400 transition-colors hover:text-ink-900";
 ---
 
-<header class="sticky top-0 z-50 border-b border-slate-200 bg-white/85 backdrop-blur-md">
-  <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-4 lg:px-8" aria-label="Main navigation">
-    <a href={`/${lang}/`} class="flex items-center gap-2" aria-label={t.site.title}>
-      <span class="flex size-8 items-center justify-center rounded-lg bg-gradient-to-b from-accent to-accent-dark text-sm font-bold text-white shadow-sm shadow-accent/30">
-        {t.site.title.charAt(0).toUpperCase()}
-      </span>
-      <span class="text-base font-bold tracking-tight text-slate-900">{t.site.title}</span>
+<header class="sticky top-0 z-50 border-b border-stone-200 bg-paper/85 backdrop-blur-md">
+  <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-5 lg:px-8" aria-label="Main navigation">
+    <a href={`/${lang}/`} class="font-display text-lg font-semibold tracking-tight text-ink-900" aria-label={t.site.title}>
+      {t.site.title}
     </a>
 
-    <div class="hidden items-center gap-x-6 lg:flex">
+    <div class="hidden items-center gap-x-8 lg:flex">
       {navLinks.map((link) => (
         <a href={link.href} class={linkClass}>{link.label}</a>
       ))}
     </div>
 
-    <div class="flex items-center gap-3">
-      <a
-        href="#contact"
-        class="whitespace-nowrap rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-white shadow-sm shadow-accent/30 transition-colors hover:bg-accent-dark"
-      >{t.nav.contact}</a>
-      <div class="hidden items-center gap-0.5 rounded-full border border-slate-200 bg-slate-100 p-0.5 text-xs font-medium lg:flex">
-        <a href={swapLang("zh")} aria-label="繁體中文" class={langLinkClass(lang === "zh")}>繁中</a>
-        <a href={swapLang("en")} aria-label="English" class={langLinkClass(lang === "en")}>EN</a>
+    <div class="flex items-center gap-5">
+      <a href="#contact" class="hidden text-sm font-medium text-ink-900 underline decoration-stone-300 underline-offset-4 transition-colors hover:decoration-ink-900 sm:inline-flex">
+        {t.nav.contact}
+      </a>
+      <div class="hidden items-center gap-3 text-sm lg:flex">
+        <a href={swapLang("zh")} class={langLinkClass(lang === "zh")}>繁中</a>
+        <span class="text-stone-300">/</span>
+        <a href={swapLang("en")} class={langLinkClass(lang === "en")}>EN</a>
       </div>
       <button
         id="mobile-menu-btn"
         type="button"
-        class="inline-flex size-10 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition-colors hover:bg-slate-100 lg:hidden"
+        class="inline-flex size-10 items-center justify-center rounded-full border border-stone-200 text-stone-600 transition-colors hover:bg-stone-100 lg:hidden"
         aria-label="開啟選單"
         aria-expanded="false"
         aria-controls="mobile-menu"
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" class="size-5" aria-hidden="true">
-          <path d="M4 7h16M4 12h16M4 17h16" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" class="size-5" aria-hidden="true">
+          <path d="M4 8h16M4 12h16M4 16h16" />
         </svg>
       </button>
     </div>
   </nav>
 
-  <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white/95 backdrop-blur-md lg:hidden">
+  <div id="mobile-menu" class="hidden border-t border-stone-200 bg-paper/95 backdrop-blur-md lg:hidden">
     <div class="mx-auto flex max-w-7xl flex-col gap-1 px-6 py-4">
       {navLinks.map((link) => (
-        <a href={link.href} class="rounded-lg px-3 py-2.5 text-base text-slate-700 transition-colors hover:bg-slate-100 hover:text-accent">{link.label}</a>
+        <a href={link.href} class="rounded-lg px-3 py-2.5 text-base text-stone-700 transition-colors hover:bg-stone-100 hover:text-ink-900">{link.label}</a>
       ))}
-      <div class="mt-3 flex items-center gap-0.5 self-start rounded-full border border-slate-200 bg-slate-100 p-0.5 text-sm font-medium">
-        <a href={swapLang("zh")} aria-label="繁體中文" class={langLinkClass(lang === "zh")}>繁中</a>
-        <a href={swapLang("en")} aria-label="English" class={langLinkClass(lang === "en")}>EN</a>
+      <a href="#contact" class="rounded-lg px-3 py-2.5 text-base font-medium text-ink-900 transition-colors hover:bg-stone-100">{t.nav.contact}</a>
+      <div class="mt-3 flex items-center gap-3 self-start px-3 text-sm">
+        <a href={swapLang("zh")} class={langLinkClass(lang === "zh")}>繁中</a>
+        <span class="text-stone-300">/</span>
+        <a href={swapLang("en")} class={langLinkClass(lang === "en")}>EN</a>
       </div>
     </div>
   </div>

@@ -7,16 +7,18 @@ const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 ---
 
-<Section id="specs" background="subtle">
-  <p class="text-sm font-medium uppercase tracking-widest text-accent">{t.specs.eyebrow}</p>
-  <h2 class="mt-3 text-3xl font-semibold tracking-tight text-slate-900 sm:text-4xl">{t.specs.headline}</h2>
-  <p class="mt-4 max-w-2xl text-lg text-slate-600">{t.specs.subtext}</p>
+<Section id="specs">
+  <div class="max-w-2xl">
+    <p class="eyebrow">{t.specs.eyebrow}</p>
+    <h2 class="mt-4 font-display text-4xl font-medium tracking-tight text-ink-900 sm:text-5xl">{t.specs.headline}</h2>
+    <p class="mt-4 text-lg text-stone-600">{t.specs.subtext}</p>
+  </div>
 
-  <dl class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-slate-200 bg-slate-200 sm:grid-cols-2">
+  <dl class="mt-12 max-w-3xl border-t border-stone-200">
     {t.specs.rows.map((row) => (
-      <div class="flex items-center justify-between gap-6 bg-white px-6 py-5">
-        <dt class="text-sm font-medium text-slate-500">{row.label}</dt>
-        <dd class="text-right text-base font-semibold text-slate-900">{row.value}</dd>
+      <div class="flex items-baseline justify-between gap-6 border-b border-stone-200 py-5">
+        <dt class="text-sm text-stone-500">{row.label}</dt>
+        <dd class="text-right font-display text-lg font-medium text-ink-900">{row.value}</dd>
       </div>
     ))}
   </dl>

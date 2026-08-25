@@ -1,11 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#0f2557"/>
-      <stop offset="100%" stop-color="#1e3a8a"/>
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <text x="600" y="320" font-family="Geist, Arial, sans-serif" font-size="72" font-weight="700" fill="#ffffff" text-anchor="middle">YourBrand</text>
-  <text x="600" y="390" font-family="Geist, Arial, sans-serif" font-size="28" fill="#7dd3fc" text-anchor="middle">Replace me with your own OG image (1200×630)</text>
+  <rect width="1200" height="630" fill="#faf9f7"/>
+  <rect x="0" y="0" width="10" height="630" fill="#a14d2e"/>
+  <text x="600" y="330" font-family="Georgia, 'Times New Roman', serif" font-size="88" font-weight="600" fill="#1c1917" text-anchor="middle">YourBrand</text>
+  <text x="600" y="398" font-family="Arial, sans-serif" font-size="30" fill="#78716c" text-anchor="middle">Replace me with your own OG image (1200×630)</text>
 </svg>

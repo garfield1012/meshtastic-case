@@ -7,62 +7,54 @@ const lang = Astro.params.lang as Lang;
 const t = useTranslations(lang);
 ---
 
-<section class="relative overflow-hidden bg-gradient-to-b from-navy-900 via-navy-800 to-accent-dark">
-  <div
-    class="pointer-events-none absolute inset-0"
-    style="background-image:linear-gradient(to right, rgb(148 163 184 / 0.09) 1px, transparent 1px),linear-gradient(to bottom, rgb(148 163 184 / 0.09) 1px, transparent 1px);background-size:60px 60px;"
-    aria-hidden="true"
-  ></div>
-  <div class="pointer-events-none absolute -top-24 -right-24 size-96 rounded-full bg-sky-500/20 blur-3xl" aria-hidden="true"></div>
-  <div class="pointer-events-none absolute -bottom-32 -left-24 size-96 rounded-full bg-indigo-500/20 blur-3xl" aria-hidden="true"></div>
-
-  <div class="relative mx-auto max-w-7xl px-6 pb-20 pt-24 lg:px-8 lg:pb-28 lg:pt-32">
+<section class="relative bg-paper">
+  <div class="mx-auto max-w-7xl px-6 pb-16 pt-20 lg:px-8 lg:pb-24 lg:pt-28">
     <div class="mx-auto max-w-4xl text-center">
-      <p class="text-sm font-medium uppercase tracking-widest text-sky-300">{t.hero.eyebrow}</p>
-      <h1 class="mt-5 text-4xl font-semibold tracking-tight text-white sm:text-5xl lg:text-7xl">{t.hero.headline}</h1>
-      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-200">{t.hero.subtext}</p>
+      <p class="eyebrow">{t.hero.eyebrow}</p>
+      <h1 class="mt-6 font-display text-5xl font-medium tracking-tight text-ink-900 sm:text-6xl lg:text-7xl">
+        {t.hero.headline}
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-stone-600">{t.hero.subtext}</p>
 
-      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-        <span class="text-4xl font-bold tracking-tight text-brand-orange sm:text-5xl">{t.hero.price}</span>
-        <span class="text-sm text-sky-300">{t.hero.priceNote}</span>
+      <div class="mt-8 flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+        <span class="text-2xl font-medium tracking-tight text-ink-900">{t.hero.price}</span>
+        <span class="text-sm text-stone-500">{t.hero.priceNote}</span>
       </div>
 
-      <div class="mt-9 flex flex-wrap items-center justify-center gap-4">
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-4">
         <a
           href={STORE_URL}
-          class="group inline-flex items-center justify-center gap-2 rounded-xl bg-brand-orange px-9 py-4 text-base font-semibold text-white shadow-lg shadow-orange-900/40 transition-all duration-300 hover:-translate-y-0.5 hover:bg-orange-500 hover:shadow-xl"
+          class="group inline-flex items-center gap-2 rounded-full bg-ink-900 px-8 py-3.5 text-sm font-medium text-white transition-colors hover:bg-stone-700"
         >
           {t.hero.ctaPrimary}
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="size-5 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-4 transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true">
             <path d="M5 12h14M13 6l6 6-6 6" />
           </svg>
         </a>
-        <a href="#showcase" class="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/30 px-9 py-4 text-base font-semibold text-white transition-all duration-300 hover:border-white/60 hover:bg-white/10">
+        <a href="#showcase" class="inline-flex items-center gap-1 text-sm font-medium text-ink-900 underline decoration-stone-300 underline-offset-4 transition-colors hover:decoration-ink-900">
           {t.hero.ctaSecondary}
         </a>
       </div>
 
-      <div class="mt-10 flex flex-wrap items-center justify-center gap-x-8 gap-y-3 border-t border-white/15 pt-7">
-        {t.hero.trust.map((item) => (
-          <span class="flex items-center gap-1.5 text-sm text-sky-200">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" class="size-4 text-brand-orange" aria-hidden="true">
-              <path d="M20 6 9 17l-5-5" />
-            </svg>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-sm text-stone-500">
+        {t.hero.trust.map((item, i) => (
+          <span class="flex items-center gap-5">
+            {i > 0 && <span class="text-stone-300" aria-hidden="true">·</span>}
             {item.label}
           </span>
         ))}
       </div>
     </div>
 
-    <div class="product-frame mt-16 border-white/10 bg-gradient-to-b from-white/10 to-white/5 shadow-2xl" role="img" aria-label={t.hero.imageAlt}>
+    <div class="product-frame mx-auto mt-14 max-w-5xl shadow-sm" role="img" aria-label={t.hero.imageAlt}>
       <div class="flex aspect-[4/3] items-center justify-center lg:aspect-[21/9]">
         <div class="text-center">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="mx-auto size-12 text-sky-300/70" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" class="mx-auto size-11 text-stone-300" aria-hidden="true">
             <rect x="3" y="3" width="18" height="18" rx="3" />
             <circle cx="9" cy="9" r="2" />
             <path d="m21 15-3.5-3.5a2 2 0 0 0-2.8 0L6 20" />
           </svg>
-          <p class="mt-4 text-sm font-medium text-sky-200">{t.hero.imageHint}</p>
+          <p class="mt-4 text-sm text-stone-400">{t.hero.imageHint}</p>
         </div>
       </div>
     </div>
