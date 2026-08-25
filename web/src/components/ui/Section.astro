@@ -1,0 +1,19 @@
+---
+interface Props {
+  id?: string;
+  background?: "white" | "subtle";
+  class?: string;
+}
+
+const { id, background = "white", class: className = "" } = Astro.props;
+
+const bg = background === "subtle"
+  ? "bg-slate-100/70"
+  : "bg-white";
+---
+
+<section {id} class={`${bg} section-padding ${className}`}>
+  <div class="mx-auto max-w-7xl px-6 lg:px-8">
+    <slot />
+  </div>
+</section>

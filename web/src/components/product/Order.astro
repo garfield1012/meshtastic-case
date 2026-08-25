@@ -1,0 +1,44 @@
+---
+import type { Lang } from "../../lib/i18n";
+import { useTranslations } from "../../lib/i18n";
+import Section from "../ui/Section.astro";
+import Button from "../ui/Button.astro";
+import { STORE_URL } from "../../lib/site";
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+---
+
+<Section id="order" background="subtle">
+  <h2 class="text-3xl font-semibold tracking-tight text-slate-900">{t.order.headline}</h2>
+  <p class="mt-4 max-w-2xl text-lg text-slate-600">{t.order.subtext}</p>
+  <div class="mt-12 grid gap-6 md:grid-cols-3">
+    {t.order.plans.map((plan) => (
+      <div class={`relative rounded-2xl border bg-white p-7 shadow-sm ${plan.popular ? "border-accent shadow-accent/10" : "border-slate-200"}`}>
+        {plan.popular && (
+          <span class="absolute -top-3 right-6 rounded-full bg-gradient-to-r from-accent to-accent-dark px-3 py-0.5 text-xs font-bold text-white shadow-sm">
+            {t.order.popularBadge}
+          </span>
+        )}
+        <h3 class="text-lg font-semibold text-slate-900">{plan.name}</h3>
+        <div class="mt-3 text-3xl font-bold text-accent">
+          {plan.price}
+          {plan.priceNote && <small class="ml-1 text-sm font-normal text-slate-500">{plan.priceNote}</small>}
+        </div>
+        <ul class="mt-5 space-y-2.5">
+          {plan.items.map((item) => (
+            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="mt-0.5 size-4 shrink-0 text-accent" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <div class="mt-10 flex flex-wrap items-center gap-4">
+    <!-- TODO: replace placeholder links with your Etsy / eBay listing URLs -->
+    <Button href={STORE_URL} variant="primary" size="lg">{t.order.ctaPrimary}</Button>
+    <Button href="mailto:hello@example.com" variant="secondary" size="lg">{t.order.ctaGhost}</Button>
+  </div>
+</Section>

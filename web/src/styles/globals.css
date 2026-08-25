@@ -1,0 +1,214 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+
+  /* Deep blue business palette */
+  --color-accent: #1e40af;
+  --color-accent-dark: #1e3a8a;
+  --color-accent-light: #3b82f6;
+  --color-navy-700: #1a3a80;
+  --color-navy-800: #14306b;
+  --color-navy-900: #0f2557;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100;
+  }
+
+  section[id], div[id] {
+    scroll-margin-top: 5rem;
+  }
+}
+
+@layer components {
+  .section-padding {
+    @apply py-20 md:py-28;
+  }
+}
+
+/*
+ * Modern article prose.
+ * Unlayered rules so they intentionally win over the typography plugin's
+ * `:where()` utilities and give long-form content a clean editorial feel:
+ * readable line-height, restrained headings, accent links, styled quotes/code.
+ */
+.prose {
+  font-size: 1.0625rem; /* 17px */
+  line-height: 1.75;
+  color: #334155; /* slate-700 */
+}
+.dark .prose {
+  color: #cbd5e1; /* slate-300 */
+}
+
+/* Headings — restrained weight, tight tracking, generous spacing */
+.prose h2,
+.prose h3,
+.prose h4 {
+  color: #0f172a; /* slate-900 */
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  scroll-margin-top: 6rem;
+}
+.dark .prose h2,
+.dark .prose h3,
+.dark .prose h4 {
+  color: #f8fafc; /* slate-50 */
+}
+.prose h2 {
+  margin-top: 2.75rem;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  line-height: 1.35;
+}
+.prose h3 {
+  margin-top: 2.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+/* Paragraphs */
+.prose p {
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Links — animated underline instead of default heavy blue */
+.prose a {
+  color: #1e40af; /* accent */
+  font-weight: 500;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.2s ease;
+}
+.dark .prose a {
+  color: #60a5fa; /* blue-400 */
+}
+.prose a:hover {
+  background-size: 100% 1.5px;
+}
+
+/* Bold emphasis — weight, not black */
+.prose strong {
+  font-weight: 600;
+  color: #0f172a;
+}
+.dark .prose strong {
+  color: #f1f5f9;
+}
+
+/* Blockquote — editorial pull-quote */
+.prose blockquote {
+  margin: 2rem 0;
+  padding: 1.25rem 1.5rem;
+  border-left: 4px solid #1e40af;
+  border-radius: 0 0.75rem 0.75rem 0;
+  background: rgba(30, 64, 175, 0.05);
+  font-style: normal;
+  color: #334155;
+}
+.dark .prose blockquote {
+  background: rgba(59, 130, 246, 0.1);
+  color: #cbd5e1;
+}
+.prose blockquote p {
+  margin: 0;
+}
+
+/* Lists */
+.prose ul,
+.prose ol {
+  padding-left: 1.25rem;
+  margin-top: 1rem;
+  margin-bottom: 1.25rem;
+}
+.prose li {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding-left: 0.25rem;
+}
+.prose li > p {
+  margin: 0;
+}
+.prose ul ::marker {
+  color: #1e40af;
+}
+.dark .prose ul ::marker {
+  color: #60a5fa;
+}
+
+/* Inline code */
+.prose :not(pre) > code {
+  border-radius: 0.375rem;
+  background: #f1f5f9;
+  padding: 0.15rem 0.4rem;
+  font-size: 0.875em;
+  color: #0f172a;
+  font-family: var(--font-mono);
+  border: 1px solid #e2e8f0;
+  font-weight: 400;
+}
+.dark .prose :not(pre) > code {
+  background: #1e293b;
+  color: #e2e8f0;
+  border-color: #334155;
+}
+
+/* Code blocks */
+.prose pre {
+  margin: 1.75rem 0;
+  border-radius: 0.75rem;
+  padding: 1.25rem 1.5rem;
+  background: #0f172a;
+  color: #e2e8f0;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.7;
+}
+.dark .prose pre {
+  background: #020617;
+  border: 1px solid #1e293b;
+}
+.prose pre code {
+  background: transparent;
+  padding: 0;
+  border: none;
+  color: inherit;
+  font-size: inherit;
+  font-weight: 400;
+}
+
+/* Horizontal rule */
+.prose hr {
+  margin: 2.5rem 0;
+  border-color: #e2e8f0;
+}
+.dark .prose hr {
+  border-color: #1e293b;
+}
+
+/* Images */
+.prose img {
+  border-radius: 0.75rem;
+}
+
+/* Task-list checkboxes */
+.prose input[type="checkbox"] {
+  accent-color: #1e40af;
+  margin-right: 0.5rem;
+  transform: translateY(1px);
+}

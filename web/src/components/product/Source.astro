@@ -1,0 +1,21 @@
+---
+import type { Lang } from "../../lib/i18n";
+import { useTranslations } from "../../lib/i18n";
+import Section from "../ui/Section.astro";
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+---
+
+<Section id="source" background="subtle">
+  <h2 class="text-3xl font-semibold tracking-tight text-slate-900">{t.source.headline}</h2>
+  <p class="mt-4 max-w-2xl text-lg text-slate-600">{t.source.subtext}</p>
+  <div class="mt-12 grid gap-5 sm:grid-cols-2">
+    {t.source.gallery.map((item) => (
+      <figure>
+        <img src={item.img} alt={item.alt} loading="lazy" class="w-full rounded-xl border border-slate-200 bg-white shadow-sm" />
+        <figcaption class="mt-2 text-center text-sm text-slate-500">{item.caption}</figcaption>
+      </figure>
+    ))}
+  </div>
+</Section>

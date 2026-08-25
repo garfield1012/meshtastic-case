@@ -1,0 +1,92 @@
+---
+import type { Lang } from "../../lib/i18n";
+import { useTranslations, getStaticPaths, htmlLang, getAlternateLang } from "../../lib/i18n";
+import BaseHead from "../../components/layout/BaseHead.astro";
+import Header from "../../components/layout/Header.astro";
+import Footer from "../../components/layout/Footer.astro";
+import Hero from "../../components/product/Hero.astro";
+import Highlights from "../../components/product/Highlights.astro";
+import Features from "../../components/product/Features.astro";
+import Specs from "../../components/product/Specs.astro";
+import Compatibility from "../../components/product/Compatibility.astro";
+import Source from "../../components/product/Source.astro";
+import Faq from "../../components/product/Faq.astro";
+import Order from "../../components/product/Order.astro";
+
+export { getStaticPaths };
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const canonicalURL = new URL(`/${lang}/`, Astro.site).href;
+const alternateURL = new URL(`/${getAlternateLang(lang)}/`, Astro.site).href;
+
+const organizationSchema: Record<string, unknown> = {
+  "@type": "Organization",
+  name: "MeshtasticCase",
+  url: "https://meshtastic-case.pages.dev",
+  logo: { "@type": "ImageObject", url: new URL("/assets/hero.png", Astro.site).href },
+  description: t.site.description,
+};
+
+const productSchema: Record<string, unknown> = {
+  "@type": "Product",
+  name: t.hero.headline,
+  alternateName: "Heltec V4 Meshtastic 戶外機殼（18650 電池倉、SMA 天線、OLED 視窗）",
+  description: t.site.description,
+  sku: "MESH-CASE-V4-KIT-A",
+  mpn: "MESH-CASE-V4-KIT-A",
+  brand: { "@type": "Brand", name: "MeshtasticCase" },
+  category: "3D Printed Enclosures",
+  image: ["/assets/hero.png", "/assets/base.png", "/assets/lid.png"],
+  offers: {
+    "@type": "Offer",
+    url: new URL("/", Astro.site).href,
+    priceCurrency: "USD",
+    price: "29.90",
+    priceValidUntil: "2026-12-31",
+    itemCondition: "https://schema.org/NewCondition",
+    availability: "https://schema.org/InStock",
+    seller: { "@type": "Organization", name: "MeshtasticCase" },
+  },
+};
+
+const faqSchema: Record<string, unknown> = {
+  "@type": "FAQPage",
+  mainEntity: t.faq.items.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: { "@type": "Answer", text: item.a },
+  })),
+};
+
+const jsonLd: Record<string, unknown>[] = [organizationSchema, productSchema, faqSchema];
+---
+
+<!doctype html>
+<html lang={htmlLang(lang)}>
+  <head>
+    <BaseHead
+      title={t.site.homeTitle}
+      description={t.site.description}
+      lang={lang}
+      canonicalURL={canonicalURL}
+      alternateURL={alternateURL}
+      type="product"
+      jsonLd={jsonLd}
+    />
+  </head>
+  <body class="min-h-screen bg-slate-50 text-slate-900">
+    <Header />
+    <main>
+      <Hero />
+      <Highlights />
+      <Features />
+      <Specs />
+      <Compatibility />
+      <Source />
+      <Faq />
+      <Order />
+    </main>
+    <Footer />
+  </body>
+</html>

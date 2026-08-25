@@ -1,0 +1,100 @@
+---
+import "../../styles/globals.css";
+import type { Lang } from "../../lib/i18n";
+import { useTranslations, htmlLang } from "../../lib/i18n";
+
+interface Props {
+  title: string;
+  description: string;
+  lang: Lang;
+  ogImage?: string;
+  ogImageAlt?: string;
+  ogImageWidth?: number;
+  ogImageHeight?: number;
+  canonicalURL: string;
+  alternateURL?: string;
+  type?: "website" | "product";
+  robots?: string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { lang: currentLang } = Astro.props;
+const t = useTranslations(currentLang);
+
+const ogImage = Astro.props.ogImage ?? t.site.ogImage;
+const ogImageAlt = Astro.props.ogImageAlt ?? t.site.ogImageAlt;
+const ogImageWidth = Astro.props.ogImageWidth ?? t.site.ogImageWidth;
+const ogImageHeight = Astro.props.ogImageHeight ?? t.site.ogImageHeight;
+const {
+  title,
+  description,
+  canonicalURL,
+  alternateURL,
+  type = "website",
+  robots = "index, follow",
+  jsonLd,
+} = Astro.props;
+
+const pageTitle = title.includes(t.site.title) ? title : `${title} | ${t.site.title}`;
+const ogLocale = currentLang === "zh" ? "zh_HK" : "en_US";
+const ogImageUrl = new URL(ogImage, Astro.site).href;
+
+const localeLinks = (["zh", "en"] as const).map((l) => ({
+  code: htmlLang(l),
+  url: canonicalURL.replace(`/${currentLang}/`, `/${l}/`),
+}));
+const defaultUrl = canonicalURL.replace(`/${currentLang}/`, "/zh/");
+
+function finalJsonLd(): string {
+  if (!jsonLd) return "";
+  const graph = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": graph });
+}
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content={robots} />
+<meta name="description" content={description} />
+<title>{pageTitle}</title>
+
+<link rel="icon" type="image/svg+xml" href="/favicon/favicon.svg" />
+<meta name="theme-color" content="#0f2557" />
+
+<link rel="canonical" href={canonicalURL} />
+{localeLinks.map((link) => (
+  <link rel="alternate" hreflang={link.code} href={link.url} />
+))}
+<link rel="alternate" hreflang="x-default" href={defaultUrl} />
+
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:width" content={String(ogImageWidth)} />
+<meta property="og:image:height" content={String(ogImageHeight)} />
+<meta property="og:image:alt" content={ogImageAlt} />
+<meta property="og:url" content={canonicalURL} />
+<meta property="og:type" content={type} />
+<meta property="og:locale" content={ogLocale} />
+<meta property="og:locale:alternate" content={currentLang === "zh" ? "en_US" : "zh_HK"} />
+<meta property="og:site_name" content={t.site.ogSiteName} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+{jsonLd && <script is:inline type="application/ld+json" set:html={finalJsonLd()} />}
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="preload"
+  as="style"
+  crossorigin
+  href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+  onload="this.onload=null;this.rel='stylesheet'"
+/>
+<noscript>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</noscript>

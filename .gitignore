@@ -3,4 +3,4 @@
 *.stl
 *.png
 
-!web/assets/*.png
+!web/public/assets/*.png
