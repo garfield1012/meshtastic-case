@@ -1,7 +1,7 @@
 const en = {
   site: {
     title: "YourBrand",
-    homeTitle: "YourBrand — Big headline here",
+    homeTitle: "YourBrand — Product headline",
     description: "One-line description of your product or service for search engines.",
     ogSiteName: "YourBrand",
     ogImage: "/assets/og.svg",
@@ -13,30 +13,36 @@ const en = {
   },
   nav: {
     features: "Features",
+    specs: "Specs",
+    buy: "Buy",
     faq: "FAQ",
     contact: "Contact",
     langLabel: "中文",
   },
   hero: {
     eyebrow: "Eyebrow · Category",
-    headline: "Big headline goes here",
-    subtext: "Supporting paragraph that explains the value proposition in one or two sentences.",
-    cta: "Get started",
-    secondaryCta: "Learn more",
-    stats: [
-      { value: "01", label: "Stat label" },
-      { value: "02", label: "Stat label" },
-      { value: "03", label: "Stat label" },
+    headline: "Product headline goes here",
+    subtext: "One or two sentences that explain the product benefit at a glance.",
+    price: "HK$ 1,299",
+    priceNote: "Suggested retail price",
+    ctaPrimary: "Buy now",
+    ctaSecondary: "Learn more",
+    imageAlt: "Product hero image",
+    imageHint: "Put your product photo here (public/assets/)",
+    trust: [
+      { label: "Genuine quality" },
+      { label: "Free shipping" },
+      { label: "7-day returns" },
     ],
   },
-  highlights: {
-    eyebrow: "Why us",
-    headline: "Section headline",
-    subtext: "Short supporting text for this section.",
-    cards: [
-      { icon: "⭐", title: "Highlight 1", text: "Describe the first highlight in one or two lines." },
-      { icon: "⭐", title: "Highlight 2", text: "Describe the second highlight in one or two lines." },
-      { icon: "⭐", title: "Highlight 3", text: "Describe the third highlight in one or two lines." },
+  showcase: {
+    eyebrow: "Highlights",
+    headline: "Every detail, thoughtfully designed",
+    subtext: "Three large visuals that showcase the features that matter most.",
+    items: [
+      { title: "Highlight one", text: "Explain the first highlight with a large visual.", imageAlt: "Highlight one image" },
+      { title: "Highlight two", text: "Explain the second highlight with a large visual.", imageAlt: "Highlight two image" },
+      { title: "Highlight three", text: "Explain the third highlight with a large visual.", imageAlt: "Highlight three image" },
     ],
   },
   features: {
@@ -52,6 +58,30 @@ const en = {
       { icon: "🌍", title: "Feature F", text: "Explain what this feature does." },
     ],
   },
+  specs: {
+    eyebrow: "Specs",
+    headline: "Key specifications",
+    subtext: "The numbers that matter, at a glance. Edit them right here.",
+    rows: [
+      { label: "Dimensions", value: "—" },
+      { label: "Weight", value: "—" },
+      { label: "Material", value: "—" },
+      { label: "Colour", value: "—" },
+      { label: "Battery", value: "—" },
+      { label: "Warranty", value: "—" },
+    ],
+  },
+  buy: {
+    eyebrow: "Buy",
+    headline: "Ready to make it yours?",
+    subtext: "Pick your variant and order now.",
+    price: "HK$ 1,299",
+    priceNote: "Tax included · Free shipping",
+    optionsLabel: "Choose a variant",
+    options: ["Standard", "Pro", "Flagship"],
+    ctaPrimary: "Buy now",
+    ctaSecondary: "Add to cart",
+  },
   faq: {
     eyebrow: "FAQ",
     headline: "Frequently asked questions",
@@ -63,7 +93,7 @@ const en = {
   },
   contact: {
     eyebrow: "Contact",
-    headline: "Ready to start?",
+    headline: "Have a question?",
     subtext: "Tell us what you need and we will get back to you.",
     ctaPrimary: "Email us",
     ctaGhost: "Secondary action",

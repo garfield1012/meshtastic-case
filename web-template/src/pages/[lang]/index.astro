@@ -5,8 +5,10 @@ import BaseHead from "../../components/layout/BaseHead.astro";
 import Header from "../../components/layout/Header.astro";
 import Footer from "../../components/layout/Footer.astro";
 import Hero from "../../components/sections/Hero.astro";
-import Highlights from "../../components/sections/Highlights.astro";
+import Showcase from "../../components/sections/Showcase.astro";
 import Features from "../../components/sections/Features.astro";
+import Specs from "../../components/sections/Specs.astro";
+import Buy from "../../components/sections/Buy.astro";
 import Faq from "../../components/sections/Faq.astro";
 import Contact from "../../components/sections/Contact.astro";
 
@@ -30,6 +32,20 @@ const websiteSchema: Record<string, unknown> = {
   url: new URL("/", Astro.site).href,
 };
 
+const productSchema: Record<string, unknown> = {
+  "@type": "Product",
+  name: t.site.title,
+  description: t.site.description,
+  image: new URL(t.site.ogImage, Astro.site).href,
+  offers: {
+    "@type": "Offer",
+    price: t.buy.price.replace(/[^\d.]/g, ""),
+    priceCurrency: "HKD",
+    availability: "https://schema.org/InStock",
+    url: new URL("/", Astro.site).href,
+  },
+};
+
 const faqSchema: Record<string, unknown> = {
   "@type": "FAQPage",
   mainEntity: t.faq.items.map((item) => ({
@@ -39,7 +55,7 @@ const faqSchema: Record<string, unknown> = {
   })),
 };
 
-const jsonLd: Record<string, unknown>[] = [organizationSchema, websiteSchema, faqSchema];
+const jsonLd: Record<string, unknown>[] = [organizationSchema, websiteSchema, productSchema, faqSchema];
 ---
 
 <!doctype html>
@@ -58,8 +74,10 @@ const jsonLd: Record<string, unknown>[] = [organizationSchema, websiteSchema, fa
     <Header />
     <main>
       <Hero />
-      <Highlights />
+      <Showcase />
       <Features />
+      <Specs />
+      <Buy />
       <Faq />
       <Contact />
     </main>

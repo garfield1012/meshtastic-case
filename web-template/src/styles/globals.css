@@ -12,6 +12,7 @@
   --color-navy-700: #1a3a80;
   --color-navy-800: #14306b;
   --color-navy-900: #0f2557;
+  --color-brand-orange: #ff6700; /* 小米橙 — 購買 CTA（唔鍾意可以改返藍色） */
 }
 
 @layer base {
@@ -33,6 +34,10 @@
 @layer components {
   .section-padding {
     @apply py-20 md:py-28;
+  }
+
+  .product-frame {
+    @apply relative overflow-hidden rounded-3xl border;
   }
 }
 

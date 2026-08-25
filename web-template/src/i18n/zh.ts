@@ -1,7 +1,7 @@
 const zh = {
   site: {
     title: "你的品牌",
-    homeTitle: "你的品牌 — 大標題",
+    homeTitle: "你的品牌 — 產品大標題",
     description: "用一句話介紹你的產品或服務（畀搜尋引擎睇）。",
     ogSiteName: "你的品牌",
     ogImage: "/assets/og.svg",
@@ -13,35 +13,41 @@ const zh = {
   },
   nav: {
     features: "賣點",
+    specs: "參數",
+    buy: "購買",
     faq: "常見問題",
     contact: "聯絡我們",
     langLabel: "EN",
   },
   hero: {
     eyebrow: "類別 · 一句定位",
-    headline: "大標題放呢度",
-    subtext: "用一兩句講清楚你嘅價值主張，令訪客即刻明白。",
-    cta: "立即開始",
-    secondaryCta: "了解更多",
-    stats: [
-      { value: "01", label: "數據標籤" },
-      { value: "02", label: "數據標籤" },
-      { value: "03", label: "數據標籤" },
+    headline: "產品大標題",
+    subtext: "用一兩句講清楚你嘅產品賣點，令訪客即刻明白。",
+    price: "HK$ 1,299",
+    priceNote: "建議零售價",
+    ctaPrimary: "立即購買",
+    ctaSecondary: "了解更多",
+    imageAlt: "產品主圖",
+    imageHint: "產品圖片放呢度（public/assets/）",
+    trust: [
+      { label: "原廠品質" },
+      { label: "免費送貨" },
+      { label: "7 日退貨" },
     ],
   },
-  highlights: {
-    eyebrow: "點解揀我哋",
-    headline: "章節標題",
-    subtext: "呢個章節嘅簡短說明。",
-    cards: [
-      { icon: "⭐", title: "重點 1", text: "用一兩行描述第一個重點。" },
-      { icon: "⭐", title: "重點 2", text: "用一兩行描述第二個重點。" },
-      { icon: "⭐", title: "重點 3", text: "用一兩行描述第三個重點。" },
+  showcase: {
+    eyebrow: "產品賣點",
+    headline: "每個細節，都為你諗好",
+    subtext: "用 3 張大圖介紹產品最值得講嘅賣點，圖同字交替排列。",
+    items: [
+      { title: "賣點一", text: "解釋第一個賣點，配合大圖更易明白。", imageAlt: "賣點一圖片" },
+      { title: "賣點二", text: "解釋第二個賣點，配合大圖更易明白。", imageAlt: "賣點二圖片" },
+      { title: "賣點三", text: "解釋第三個賣點，配合大圖更易明白。", imageAlt: "賣點三圖片" },
     ],
   },
   features: {
-    eyebrow: "產品特點",
-    headline: "你需要嘅一切",
+    eyebrow: "功能",
+    headline: "功能一覽",
     subtext: "以下功能清單嘅簡短介紹。",
     cards: [
       { icon: "🚀", title: "功能 A", text: "解釋呢個功能做啲咩。" },
@@ -51,6 +57,30 @@ const zh = {
       { icon: "🔧", title: "功能 E", text: "解釋呢個功能做啲咩。" },
       { icon: "🌍", title: "功能 F", text: "解釋呢個功能做啲咩。" },
     ],
+  },
+  specs: {
+    eyebrow: "規格",
+    headline: "關鍵參數",
+    subtext: "最緊要嘅規格一眼睇晒，之後直接喺呢度改數字。",
+    rows: [
+      { label: "尺寸", value: "—" },
+      { label: "重量", value: "—" },
+      { label: "材質", value: "—" },
+      { label: "顏色", value: "—" },
+      { label: "電池", value: "—" },
+      { label: "保養", value: "—" },
+    ],
+  },
+  buy: {
+    eyebrow: "購買",
+    headline: "準備好擁有未？",
+    subtext: "揀好版本，直接落單。",
+    price: "HK$ 1,299",
+    priceNote: "含稅 · 免運費",
+    optionsLabel: "選擇版本",
+    options: ["標準版", "Pro 版", "旗艦版"],
+    ctaPrimary: "立即購買",
+    ctaSecondary: "加入購物車",
   },
   faq: {
     eyebrow: "常見問題",
@@ -63,7 +93,7 @@ const zh = {
   },
   contact: {
     eyebrow: "聯絡我們",
-    headline: "準備好開始未？",
+    headline: "有問題想問？",
     subtext: "話俾我哋知你需要啲咩，我哋會盡快回覆。",
     ctaPrimary: "電郵聯絡",
     ctaGhost: "次要按鈕",
